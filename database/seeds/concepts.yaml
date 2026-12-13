@@ -1,0 +1,792 @@
+# Symptom concepts used by the assessment engine.
+# Each concept groups rows from the ORIGINAL database that describe the same complaint:
+#   db:  ids in table `symptoms`        (PubMed Central case reports)
+#   src: ids in table `source_symptoms` (official health-organization pages)
+# Text fields are general patient-education wording; they are imported with
+# review_status = Pending and must be verified by a physician in the doctor panel.
+# episodic: true -> the engine also asks about frequency.
+# anatomy: the concept is asked only to people who have this organ.
+
+groups:
+  general: عام (الجسم كله)
+  head_neck: الرأس والرقبة والفم
+  chest: الصدر والتنفس
+  breast: الثدي والإبط
+  abdomen: البطن والهضم
+  urinary: البول والمسالك البولية
+  female: الجهاز التناسلي (رحم / مبايض)
+  male: الجهاز التناسلي (خصية / بروستاتا)
+  skin: الجلد والشامات
+  musculoskeletal: العظام والكتل تحت الجلد
+  neuro: الأعصاب والدوخة
+
+concepts:
+  - code: weight_loss
+    ar: فقدان وزن بدون قصد
+    group: general
+    specificity: nonspecific
+    modules: [weight_amount]
+    db: [3, 19]
+    src: [14, 19, 25, 32, 44, 58, 63, 68, 90, 101, 110, 123]
+    synonyms: [نزول وزن, خسيت, نقص الوزن, weight loss, خسارة وزن]
+    desc: نقص الوزن دون رجيم أو زيادة في النشاط، ويُلاحظ بالميزان أو اتساع الملابس.
+    other_causes: فرط نشاط الغدة الدرقية، السكري غير المنضبط، الاكتئاب والتوتر، التهابات مزمنة، مشاكل الهضم والامتصاص.
+    when_eval: إذا فقدت أكثر من 5% من وزنك خلال 6 أشهر دون سبب واضح.
+    specialty: طبيب باطنة
+    tests: صورة دم كاملة، وظائف الغدة الدرقية، سكر صائم، وظائف كبد وكلى، وفحوص أخرى حسب الأعراض المصاحبة.
+    self_care: سجّل وزنك أسبوعيًا بنفس الميزان وفي نفس التوقيت.
+
+  - code: appetite_loss
+    ar: فقدان الشهية
+    group: general
+    specificity: nonspecific
+    db: [2, 11]
+    src: [55, 102, 112, 121]
+    synonyms: [مش جعان, قلة الأكل, ما عنديش نفس, loss of appetite]
+    desc: عدم الرغبة في الأكل أو الشبع بعد كميات قليلة لفترة ممتدة.
+    other_causes: التوتر والاكتئاب، الالتهابات، بعض الأدوية، مشاكل المعدة.
+    when_eval: إذا استمر أكثر من 3 أسابيع دون سبب معروف أو صاحبه نقص في الوزن.
+    specialty: طبيب باطنة
+    tests: فحص سريري، صورة دم كاملة، وظائف كبد وكلى.
+    self_care: وجبات صغيرة متكررة، وشرب سوائل كافية.
+
+  - code: fatigue
+    ar: تعب أو إرهاق مستمر
+    group: general
+    specificity: nonspecific
+    db: [13]
+    src: [13, 20, 35, 45, 57, 95, 107, 120]
+    synonyms: [إرهاق, هبوط, تعبان على طول, ضعف عام, fatigue, tiredness]
+    desc: تعب لا يتحسن بالراحة والنوم ويؤثر على الأنشطة اليومية.
+    other_causes: الأنيميا، قلة النوم، الغدة الدرقية، السكري، الاكتئاب، نقص فيتامين د أو ب12.
+    when_eval: إذا استمر أكثر من 3 أسابيع أو أثّر على قدرتك على العمل.
+    specialty: طبيب باطنة أو طب أسرة
+    tests: صورة دم كاملة، مخزون الحديد، وظائف الغدة الدرقية، فيتامين ب12 ود.
+    self_care: انتظام النوم، تقليل المنبهات مساءً، نشاط بدني خفيف منتظم.
+
+  - code: fever
+    ar: حرارة (حمى) متكررة أو مستمرة
+    group: general
+    specificity: nonspecific
+    episodic: true
+    db: [14]
+    src: [91, 96, 100]
+    synonyms: [سخونية, حرارة, حمى, fever]
+    desc: ارتفاع درجة الحرارة فوق 38 درجة مئوية، يُقاس بالترمومتر.
+    other_causes: العدوى البكتيرية أو الفيروسية، أمراض المناعة، بعض الأدوية.
+    when_eval: إذا تكررت أو استمرت أكثر من أسبوع دون سبب واضح.
+    specialty: طبيب باطنة
+    tests: صورة دم كاملة، سرعة ترسيب، تحليل بول، وفحوص حسب الفحص السريري.
+    self_care: سوائل كافية وخافض حرارة حسب إرشادات العبوة.
+
+  - code: night_sweats
+    ar: تعرق ليلي غزير يبلل الملابس
+    group: general
+    specificity: nonspecific
+    episodic: true
+    db: [27]
+    src: [97]
+    synonyms: [عرق بالليل, تعرق ليلي, night sweats]
+    desc: تعرق شديد أثناء النوم يبلل الملابس أو الفراش رغم اعتدال الجو.
+    other_causes: العدوى (مثل الدرن)، انقطاع الطمث، بعض الأدوية، القلق.
+    when_eval: إذا تكرر لأكثر من أسبوعين أو صاحبه حرارة أو نقص وزن.
+    specialty: طبيب باطنة
+    tests: صورة دم كاملة، أشعة على الصدر حسب الحالة.
+    self_care: تهوية الغرفة وتخفيف الأغطية وتسجيل عدد الليالي.
+
+  - code: itching
+    ar: حكة عامة في الجسم بدون سبب واضح
+    group: general
+    specificity: nonspecific
+    db: [18]
+    src: [99, 124]
+    synonyms: [هرش, حكة, أكلان, itching, pruritus]
+    desc: رغبة مستمرة في الحك في أماكن متعددة دون طفح جلدي واضح.
+    other_causes: جفاف الجلد، الحساسية، أمراض الكبد والكلى، الغدة الدرقية.
+    when_eval: إذا استمرت أكثر من أسبوعين دون سبب جلدي واضح.
+    specialty: طبيب جلدية أو باطنة
+    tests: وظائف كبد وكلى، صورة دم كاملة.
+    self_care: مرطب للجلد، استحمام بماء فاتر، تجنب الصابون القوي.
+
+  - code: lymph_nodes
+    ar: تورم غدد ليمفاوية (في الرقبة أو الإبط أو أعلى الفخذ)
+    group: general
+    specificity: specific
+    modules: [lump]
+    db: [34]
+    src: [54, 94]
+    synonyms: [غدد, عقد ليمفاوية, حبوب في الرقبة, lymph nodes]
+    desc: حبيبات أو كتل صغيرة تحت الجلد في الرقبة أو الإبط أو أعلى الفخذ.
+    other_causes: العدوى (مثل التهاب الحلق أو الأسنان) وهي السبب الأكثر شيوعًا وتختفي عادة خلال أسبوعين إلى ستة أسابيع.
+    when_eval: إذا استمر التورم أكثر من 3 أسابيع، أو زاد حجمه، أو كان صلبًا وغير مؤلم.
+    specialty: طبيب باطنة أو جراحة عامة
+    tests: فحص سريري، صورة دم كاملة، سونار على الغدد، وقد يلزم أخذ عينة.
+
+  - code: headache
+    ar: صداع جديد أو مستمر
+    group: neuro
+    specificity: nonspecific
+    episodic: true
+    db: [15]
+    src: [7]
+    synonyms: [صداع, وجع راس, headache]
+    desc: ألم في الرأس جديد النمط أو يزداد تدريجيًا.
+    other_causes: الصداع التوتري، الصداع النصفي، الجيوب الأنفية، قلة النوم، ضعف النظر.
+    when_eval: إذا كان صداعًا جديدًا يزداد تدريجيًا أو يصاحبه قيء أو ضعف أو اضطراب في الرؤية.
+    specialty: طبيب مخ وأعصاب
+    tests: فحص عصبي، وقياس ضغط الدم، وأشعة حسب تقييم الطبيب.
+    self_care: انتظام النوم والسوائل، تقليل الشاشات، تسجيل نوبات الصداع.
+
+  - code: bone_pain
+    ar: ألم في العظام
+    group: musculoskeletal
+    specificity: specific
+    db: [46, 21]
+    src: [6, 47, 87]
+    synonyms: [وجع عضم, ألم عظام, bone pain]
+    desc: ألم عميق في العظم، قد يزداد ليلًا أو لا يرتبط بالحركة.
+    other_causes: الإصابات، هشاشة العظام، نقص فيتامين د، التهاب المفاصل.
+    when_eval: إذا استمر أكثر من 3 أسابيع، أو كان يوقظك من النوم، أو صاحبه تورم.
+    specialty: طبيب عظام
+    tests: أشعة سينية على المنطقة، صورة دم كاملة، الكالسيوم ووظائف الكلى.
+
+  - code: back_pain
+    ar: ألم في الظهر أو الجنب
+    group: musculoskeletal
+    specificity: nonspecific
+    episodic: true
+    db: [32, 21]
+    src: [24, 41, 49, 61]
+    synonyms: [وجع ضهر, ألم الظهر, ألم الجنب, back pain]
+    desc: ألم في أسفل الظهر أو أحد الجانبين.
+    other_causes: الإجهاد العضلي، الانزلاق الغضروفي، حصوات الكلى، الجلوس الطويل.
+    when_eval: إذا استمر أكثر من 4 إلى 6 أسابيع، أو كان ليليًا ولا يتحسن بالراحة، أو صاحبه نقص وزن أو دم في البول.
+    specialty: طبيب عظام أو باطنة
+    tests: فحص سريري، تحليل بول، أشعة حسب الحاجة.
+    self_care: حركة خفيفة، تجنب حمل الأوزان الثقيلة، وضعية جلوس سليمة.
+
+  - code: leg_swelling
+    ar: تورم القدمين أو الساقين
+    group: general
+    specificity: nonspecific
+    db: [25]
+    src: [27, 46, 62]
+    synonyms: [تورم الرجل, رجلي وارمة, swelling legs, edema]
+    desc: انتفاخ في القدمين أو الكاحلين يترك أثرًا عند الضغط.
+    other_causes: الوقوف الطويل، دوالي الساقين، أمراض القلب أو الكلى، بعض الأدوية.
+    when_eval: إذا كان التورم في ساق واحدة مع ألم (يحتاج تقييمًا عاجلًا)، أو استمر في الساقين أكثر من أسبوعين.
+    specialty: طبيب باطنة
+    tests: فحص سريري، وظائف كلى وكبد، تحليل بول، سونار دوبلر عند الحاجة.
+
+  - code: bleeding_bruising
+    ar: كدمات أو نزيف بدون سبب (من اللثة أو الأنف) أو بقع حمراء صغيرة على الجلد
+    group: general
+    specificity: specific
+    episodic: true
+    db: [45]
+    src: []
+    synonyms: [كدمات, زرقان, نزيف لثة, رعاف, bruising, petechiae]
+    desc: ظهور كدمات بسهولة أو نزيف متكرر من الأنف أو اللثة أو نقاط حمراء صغيرة لا تختفي بالضغط.
+    other_causes: أدوية سيولة الدم، نقص الصفائح لأسباب مناعية أو فيروسية، أمراض الكبد.
+    when_eval: يحتاج فحص صورة دم في أقرب وقت إذا لم يكن هناك سبب واضح.
+    specialty: طبيب باطنة أو أمراض دم
+    tests: صورة دم كاملة مع عدد الصفائح، وظائف تجلط الدم.
+
+  - code: pallor_anemia
+    ar: شحوب أو أنيميا (نقص هيموجلوبين)
+    group: general
+    specificity: nonspecific
+    db: [35]
+    src: [21, 92]
+    synonyms: [أنيميا, فقر دم, شحوب, صفرة الوجه, anemia]
+    desc: شحوب الوجه وباطن الجفن، أو نتيجة تحليل تُظهر نقص الهيموجلوبين.
+    other_causes: نقص الحديد من الغذاء، الدورة الشهرية الغزيرة، نقص ب12، الأمراض المزمنة.
+    when_eval: يجب معرفة سبب الأنيميا خاصة بعد سن الخمسين أو عند الرجال.
+    specialty: طبيب باطنة
+    tests: صورة دم كاملة، مخزون الحديد (فيريتين)، وقد يلزم فحص البراز أو منظار.
+
+  - code: neck_lump
+    ar: كتلة أو تورم في مقدمة الرقبة (منطقة الغدة الدرقية)
+    group: head_neck
+    specificity: specific
+    modules: [lump]
+    db: [43]
+    src: [51]
+    synonyms: [ورم في الرقبة, الغدة الدرقية, عقدة درقية, neck lump]
+    desc: انتفاخ في مقدمة الرقبة يتحرك عادة مع البلع.
+    other_causes: عقيدات الغدة الدرقية الحميدة (شائعة جدًا)، تضخم الغدة، التهاب الغدد.
+    when_eval: أي كتلة جديدة في الرقبة تستمر أكثر من 3 أسابيع تحتاج تقييمًا.
+    specialty: طبيب غدد صماء أو أنف وأذن وحنجرة
+    tests: سونار على الغدة الدرقية، وظائف الغدة، وقد يلزم سحب عينة بالإبرة.
+
+  - code: hoarseness
+    ar: بحة في الصوت
+    group: head_neck
+    specificity: specific
+    db: [33]
+    src: [52]
+    synonyms: [بحة, تغير الصوت, hoarseness]
+    desc: تغير في الصوت ليصبح خشنًا أو ضعيفًا.
+    other_causes: التهاب الحنجرة، إجهاد الصوت، الارتجاع، التدخين.
+    when_eval: إذا استمرت أكثر من 3 أسابيع.
+    specialty: طبيب أنف وأذن وحنجرة
+    tests: منظار الحنجرة.
+    self_care: إراحة الصوت، شرب الماء، تجنب التدخين.
+
+  - code: dysphagia
+    ar: صعوبة أو ألم في البلع (إحساس بأن الأكل يقف)
+    group: head_neck
+    specificity: specific
+    db: [38]
+    src: [53, 65, 66, 67, 103]
+    synonyms: [صعوبة البلع, الأكل بيقف, زور, dysphagia]
+    desc: إحساس بأن الطعام يتوقف في الحلق أو الصدر، يبدأ عادة مع الأكل الجاف أو الصلب.
+    other_causes: الارتجاع المريئي، ضيق حميد في المريء، التهابات، اضطرابات حركة المريء.
+    when_eval: صعوبة البلع المستمرة تحتاج تقييمًا في أقرب وقت.
+    specialty: طبيب جهاز هضمي ومناظير
+    tests: منظار جهاز هضمي علوي.
+
+  - code: mouth_ulcer
+    ar: قرحة في الفم أو بقعة حمراء/بيضاء لا تلتئم
+    group: head_neck
+    specificity: specific
+    src: []
+    db: []
+    synonyms: [قرحة فم, بقعة بيضاء في الفم, mouth ulcer]
+    desc: جرح أو بقعة داخل الفم أو على الشفة لا تلتئم.
+    other_causes: القرح القلاعية، إصابة من الأسنان أو طقم الأسنان، الفطريات.
+    when_eval: أي قرحة في الفم تستمر أكثر من 3 أسابيع تحتاج تقييمًا.
+    specialty: طبيب أسنان أو أنف وأذن وحنجرة
+    tests: فحص الفم، وقد يلزم أخذ عينة.
+
+  - code: cough
+    ar: كحة مستمرة
+    group: chest
+    specificity: nonspecific
+    db: [24, 9]
+    src: [9]
+    synonyms: [كحة, سعال, cough]
+    desc: كحة جافة أو ببلغم لا تختفي.
+    other_causes: نزلات البرد (تستمر حتى 3 أسابيع)، الحساسية والربو، الارتجاع، التدخين، بعض أدوية الضغط.
+    when_eval: إذا استمرت 3 أسابيع أو أكثر.
+    specialty: طبيب صدر
+    tests: أشعة سينية على الصدر، وفحوص حسب تقييم الطبيب.
+    self_care: سوائل دافئة، الإقلاع عن التدخين، تجنب الأتربة.
+
+  - code: hemoptysis
+    ar: كحة مصحوبة بدم
+    group: chest
+    specificity: specific
+    modules: [hemoptysis_amount]
+    db: [8]
+    src: [12]
+    synonyms: [دم مع الكحة, بلغم فيه دم, hemoptysis]
+    desc: ظهور دم أو خيوط دم في البلغم.
+    other_causes: التهابات الصدر الحادة، الدرن، توسع الشعب الهوائية.
+    when_eval: يحتاج تقييمًا طبيًا عاجلًا دائمًا.
+    specialty: طبيب صدر
+    tests: أشعة سينية على الصدر، أشعة مقطعية حسب التقييم.
+
+  - code: dyspnea
+    ar: ضيق في التنفس
+    group: chest
+    specificity: nonspecific
+    modules: [dyspnea_severity]
+    db: [16, 7]
+    src: [11, 98]
+    synonyms: [نهجان, ضيق نفس, كتمة, shortness of breath]
+    desc: صعوبة في التنفس عند المجهود أو حتى أثناء الراحة.
+    other_causes: الربو، الأنيميا، أمراض القلب، السمنة وقلة اللياقة، القلق.
+    when_eval: إذا زاد مع الأنشطة العادية أو عند الاستلقاء، أو استمر أكثر من أسبوعين.
+    specialty: طبيب صدر أو قلب
+    tests: فحص سريري، أشعة على الصدر، صورة دم، رسم قلب.
+
+  - code: chest_pain
+    ar: ألم في الصدر
+    group: chest
+    specificity: nonspecific
+    episodic: true
+    modules: [chest_pain_features]
+    db: [37]
+    src: [10]
+    synonyms: [وجع صدر, ألم الصدر, chest pain]
+    desc: ألم أو ضغط أو حرقان في منطقة الصدر.
+    other_causes: أسباب قلبية، الارتجاع، شد عضلي، التهاب الغضاريف.
+    when_eval: الألم المفاجئ الذي لا يزول يحتاج طوارئ؛ الألم المتكرر يحتاج تقييم طبيب.
+    specialty: طبيب قلب أو صدر
+    tests: رسم قلب، أشعة على الصدر حسب التقييم.
+
+  - code: recurrent_chest_infection
+    ar: التهابات صدرية متكررة
+    group: chest
+    specificity: nonspecific
+    src: [15]
+    db: []
+    synonyms: [نزلات شعبية متكررة, التهاب رئوي متكرر]
+    desc: تكرار نزلات الصدر أو الالتهاب الرئوي عدة مرات في السنة.
+    other_causes: الربو، ضعف المناعة، التدخين، توسع الشعب الهوائية.
+    when_eval: إذا تكررت أو لم تتحسن بالعلاج المعتاد.
+    specialty: طبيب صدر
+    tests: أشعة سينية على الصدر.
+
+  - code: breast_lump
+    ar: كتلة أو سماكة في الثدي
+    group: breast
+    specificity: specific
+    anatomy: breast
+    modules: [lump]
+    db: [41]
+    src: [1]
+    synonyms: [كتلة في الصدر, ورم في الثدي, breast lump]
+    desc: كتلة أو منطقة أكثر صلابة من باقي الثدي، غالبًا غير مؤلمة.
+    other_causes: التكيسات، الأورام الليفية الحميدة، التغيرات المصاحبة للدورة الشهرية.
+    when_eval: أي كتلة جديدة في الثدي تحتاج تقييمًا من الطبيب.
+    specialty: جراحة الثدي / جراحة عامة
+    tests: فحص سريري، سونار أو ماموجرام حسب العمر، وقد تلزم عينة.
+
+  - code: breast_change
+    ar: تغير في شكل أو حجم الثدي أو جلده (تجعد، احمرار، نقر)
+    group: breast
+    specificity: specific
+    anatomy: breast
+    db: [40]
+    src: [2, 3, 8]
+    synonyms: [تغير الثدي, جلد الثدي, قشرة البرتقال]
+    desc: تغير في حجم أو شكل الثدي، أو جلد يشبه قشر البرتقال، أو احمرار، أو جرح لا يلتئم.
+    other_causes: الالتهابات، التغيرات الهرمونية.
+    when_eval: أي تغير جديد في جلد الثدي أو شكله يحتاج تقييمًا.
+    specialty: جراحة الثدي / جراحة عامة
+    tests: فحص سريري، سونار أو ماموجرام.
+
+  - code: nipple_change
+    ar: تغير في الحلمة أو إفرازات منها (خاصة الدموية)
+    group: breast
+    specificity: specific
+    anatomy: breast
+    modules: [nipple_side]
+    db: [40]
+    src: [4, 5]
+    synonyms: [إفرازات الحلمة, الحلمة داخلة, nipple discharge]
+    desc: انقلاب الحلمة للداخل حديثًا، أو قشور حولها، أو إفرازات تخرج تلقائيًا من جانب واحد.
+    other_causes: توسع القنوات اللبنية، الأورام الحليمية الحميدة، بعض الأدوية والهرمونات.
+    when_eval: الإفرازات الدموية أو التلقائية من جانب واحد، أو انقلاب الحلمة الحديث، يحتاج تقييمًا.
+    specialty: جراحة الثدي / جراحة عامة
+    tests: فحص سريري، سونار أو ماموجرام.
+
+  - code: axillary_lump
+    ar: كتلة في الإبط
+    group: breast
+    specificity: specific
+    modules: [lump]
+    db: [34]
+    src: [94]
+    synonyms: [ورم تحت الباط, كتلة تحت الإبط]
+    desc: كتلة أو انتفاخ في منطقة الإبط.
+    other_causes: التهاب الغدد بسبب عدوى أو جرح، خراج بصيلات الشعر.
+    when_eval: إذا استمرت أكثر من 3 أسابيع أو كانت صلبة وغير مؤلمة.
+    specialty: جراحة عامة
+    tests: فحص سريري، سونار.
+
+  - code: abdominal_pain
+    ar: ألم في البطن
+    group: abdomen
+    specificity: nonspecific
+    episodic: true
+    modules: [abdominal_location]
+    db: [10]
+    src: [18, 29, 40, 73, 76, 89, 104, 119]
+    synonyms: [مغص, وجع بطن, ألم المعدة, abdominal pain]
+    desc: ألم أو مغص في أي جزء من البطن.
+    other_causes: القولون العصبي، التهاب المعدة، المرارة، الإمساك، الدورة الشهرية.
+    when_eval: إذا استمر أكثر من 3 أسابيع، أو صاحبه نقص وزن أو دم أو قيء متكرر.
+    specialty: طبيب جهاز هضمي أو باطنة
+    tests: فحص سريري، سونار على البطن، تحاليل دم وبراز حسب الحالة.
+
+  - code: bloating
+    ar: انتفاخ مستمر أو زيادة في حجم البطن
+    group: abdomen
+    specificity: nonspecific
+    db: [4, 20]
+    src: [34, 64, 71, 105, 115]
+    synonyms: [نفخة, انتفاخ, كرش زاد, bloating]
+    desc: إحساس بامتلاء البطن معظم الأيام، أو زيادة ملحوظة في محيط البطن.
+    other_causes: القولون العصبي، الغازات، الإمساك، عدم تحمل اللاكتوز.
+    when_eval: إذا استمر معظم الأيام لأكثر من 3 أسابيع، خاصة بعد سن الخمسين.
+    specialty: طبيب جهاز هضمي أو نساء
+    tests: فحص سريري، سونار على البطن والحوض.
+    self_care: تقليل المشروبات الغازية، الأكل ببطء، نشاط بدني.
+
+  - code: early_satiety
+    ar: الشبع السريع بعد كميات قليلة من الأكل
+    group: abdomen
+    specificity: nonspecific
+    src: [72, 106]
+    db: []
+    synonyms: [بشبع بسرعة, early satiety]
+    desc: الإحساس بالامتلاء بعد لقيمات قليلة.
+    other_causes: عسر الهضم الوظيفي، التهاب المعدة، بطء تفريغ المعدة.
+    when_eval: إذا استمر أكثر من 3 أسابيع أو صاحبه نقص وزن.
+    specialty: طبيب جهاز هضمي
+    tests: فحص سريري، سونار، وقد يلزم منظار.
+
+  - code: dyspepsia_reflux
+    ar: حرقة أو عسر هضم مستمر
+    group: abdomen
+    specificity: nonspecific
+    episodic: true
+    src: [108, 109]
+    db: []
+    synonyms: [حموضة, حرقان, عسر هضم, ارتجاع, heartburn]
+    desc: حرقان خلف عظمة الصدر أو ألم أعلى البطن بعد الأكل.
+    other_causes: الارتجاع المريئي، جرثومة المعدة، الأكل الدسم، التدخين.
+    when_eval: إذا لم يتحسن بالعلاج، أو بدأ بعد سن 55، أو صاحبه نقص وزن أو صعوبة بلع.
+    specialty: طبيب جهاز هضمي
+    tests: تحليل جرثومة المعدة، وقد يلزم منظار علوي.
+    self_care: وجبات أصغر، تجنب الأكل قبل النوم بثلاث ساعات، تقليل الدهون والمنبهات.
+
+  - code: nausea_vomiting
+    ar: غثيان أو قيء متكرر
+    group: abdomen
+    specificity: nonspecific
+    episodic: true
+    db: [17]
+    src: [33, 56, 69, 111, 122]
+    synonyms: [ترجيع, استفراغ, لعيان نفس, nausea, vomiting]
+    desc: رغبة في القيء أو قيء متكرر.
+    other_causes: النزلات المعوية، التسمم الغذائي، الحمل، الصداع النصفي، بعض الأدوية.
+    when_eval: إذا استمر أكثر من أسبوع أو منع تناول السوائل.
+    specialty: طبيب باطنة أو جهاز هضمي
+    tests: فحص سريري، تحاليل دم، سونار.
+
+  - code: hematemesis
+    ar: قيء مصحوب بدم
+    group: abdomen
+    specificity: specific
+    modules: [hematemesis_features]
+    db: [23]
+    src: [70, 113]
+    synonyms: [ترجيع دم, قيء دم, vomiting blood]
+    desc: قيء لونه أحمر أو يشبه تفل القهوة.
+    other_causes: قرحة المعدة، دوالي المريء، تمزق في المريء من القيء الشديد.
+    when_eval: يحتاج تقييمًا عاجلًا دائمًا.
+    specialty: طوارئ ثم جهاز هضمي
+    tests: منظار جهاز هضمي علوي.
+
+  - code: black_stool
+    ar: براز أسود لزج (يشبه القطران)
+    group: abdomen
+    specificity: specific
+    db: [23]
+    src: [114]
+    synonyms: [براز اسود, melena]
+    desc: براز أسود لامع ولزج ذو رائحة نفاذة.
+    other_causes: أقراص الحديد أو بعض الأدوية تسبب لونًا داكنًا، نزيف من قرحة المعدة.
+    when_eval: يحتاج تقييمًا عاجلًا إذا لم يكن بسبب حديد أو دواء معروف.
+    specialty: طبيب جهاز هضمي
+    tests: صورة دم، منظار علوي.
+
+  - code: rectal_bleeding
+    ar: دم مع البراز أو نزيف من فتحة الشرج
+    group: abdomen
+    specificity: specific
+    episodic: true
+    modules: [rectal_bleeding_features]
+    db: [39]
+    src: [17]
+    synonyms: [دم في البراز, نزيف شرجي, بواسير, rectal bleeding]
+    desc: دم أحمر على البراز أو ورق الحمام، أو مختلط بالبراز.
+    other_causes: البواسير والشرخ الشرجي (الأكثر شيوعًا)، التهابات القولون.
+    when_eval: إذا استمر أكثر من 3 أسابيع أو صاحبه تغير في الإخراج أو نقص وزن.
+    specialty: طبيب جهاز هضمي أو جراحة قولون
+    tests: فحص سريري، تحليل دم خفي في البراز (FIT)، وقد يلزم منظار قولون.
+
+  - code: bowel_change
+    ar: تغير مستمر في عادات الإخراج (إسهال أو إمساك أو تغير شكل البراز)
+    group: abdomen
+    specificity: specific
+    db: [31, 22, 5]
+    src: [16, 127]
+    synonyms: [إسهال, إمساك, تغير البراز, bowel change]
+    desc: تغير جديد في عدد مرات الإخراج أو قوامه أو شكله يستمر لأسابيع.
+    other_causes: تغير الغذاء، القولون العصبي، العدوى، بعض الأدوية.
+    when_eval: إذا استمر أكثر من 3 أسابيع.
+    specialty: طبيب جهاز هضمي
+    tests: تحليل دم خفي في البراز (FIT)، صورة دم، وقد يلزم منظار قولون.
+    self_care: ألياف وخضروات وماء كافٍ، وتسجيل نمط الإخراج.
+
+  - code: jaundice
+    ar: اصفرار الجلد أو بياض العينين
+    group: abdomen
+    specificity: specific
+    modules: [jaundice_features]
+    db: [12]
+    src: [31, 116]
+    synonyms: [صفرا, اصفرار العين, يرقان, jaundice]
+    desc: لون أصفر في بياض العين أو الجلد، وقد يصاحبه حكة وبول داكن وبراز فاتح.
+    other_causes: التهاب الكبد الفيروسي، حصوات المرارة، بعض الأدوية، تكسر الدم.
+    when_eval: يحتاج تقييمًا طبيًا عاجلًا.
+    specialty: طبيب باطنة أو كبد
+    tests: وظائف كبد، سونار على البطن.
+
+  - code: dark_urine_pale_stool
+    ar: بول داكن جدًا أو براز فاتح اللون (رمادي)
+    group: abdomen
+    specificity: specific
+    src: [36, 117, 118]
+    db: []
+    synonyms: [بول غامق, براز فاتح]
+    desc: بول بلون الشاي الداكن مع براز فاتح أو رمادي.
+    other_causes: قلة شرب الماء (بول داكن فقط)، مشاكل المرارة والكبد.
+    when_eval: إذا ظهر الاثنان معًا أو مع اصفرار.
+    specialty: طبيب باطنة أو كبد
+    tests: وظائف كبد، تحليل بول، سونار.
+
+  - code: abdominal_mass
+    ar: كتلة محسوسة في البطن
+    group: abdomen
+    specificity: specific
+    modules: [lump, abdominal_location]
+    db: [26]
+    src: [28]
+    synonyms: [ورم في البطن, كتلة بالبطن, abdominal mass]
+    desc: كتلة يمكن تحسسها باليد في البطن.
+    other_causes: فتق، تضخم الطحال أو الكبد، أكياس، امتلاء القولون.
+    when_eval: أي كتلة جديدة في البطن تحتاج تقييمًا في أقرب وقت.
+    specialty: جراحة عامة أو جهاز هضمي
+    tests: سونار أو أشعة مقطعية على البطن.
+
+  - code: new_diabetes
+    ar: تشخيص جديد بالسكري بعد سن الخمسين أو اضطراب مفاجئ في سكر منضبط
+    group: general
+    specificity: nonspecific
+    src: [126]
+    db: []
+    synonyms: [سكر جديد, السكر اتلخبط]
+    desc: اكتشاف السكري حديثًا مع نقص في الوزن، أو اختلال مفاجئ في سكر كان منضبطًا.
+    other_causes: السكري من النوع الثاني نتيجة الوزن ونمط الحياة (الأكثر شيوعًا).
+    when_eval: إذا صاحبه نقص وزن غير مبرر أو ألم في البطن أو الظهر.
+    specialty: طبيب باطنة أو غدد صماء
+    tests: سكر تراكمي، وفحوص أخرى حسب الأعراض المصاحبة.
+
+  - code: hematuria
+    ar: دم في البول (بول أحمر أو بلون الكولا)
+    group: urinary
+    specificity: specific
+    modules: [hematuria_features]
+    db: [28]
+    src: [37, 48, 60]
+    synonyms: [دم في البول, بول أحمر, hematuria]
+    desc: بول وردي أو أحمر أو بني داكن، وقد يكون بدون ألم.
+    other_causes: التهاب المسالك البولية، حصوات الكلى، تضخم البروستاتا، المجهود العنيف.
+    when_eval: الدم في البول يحتاج دائمًا تقييمًا طبيًا حتى لو اختفى.
+    specialty: طبيب مسالك بولية
+    tests: تحليل بول، سونار على الكلى والمثانة، وقد يلزم منظار مثانة.
+
+  - code: urinary_symptoms
+    ar: تغير في التبول (تكرار، إلحاح، حرقان، ضعف التدفق، الاستيقاظ ليلًا)
+    group: urinary
+    specificity: nonspecific
+    db: [29]
+    src: [38, 39, 42, 59, 74]
+    synonyms: [حرقان البول, كثرة التبول, تنقيط, urinary]
+    desc: الحاجة للتبول كثيرًا أو بشكل مفاجئ، أو حرقان، أو ضعف في اندفاع البول.
+    other_causes: التهاب المسالك البولية، تضخم البروستاتا الحميد، السكري، فرط نشاط المثانة.
+    when_eval: إذا استمر أكثر من أسبوعين أو تكرر الالتهاب.
+    specialty: طبيب مسالك بولية
+    tests: تحليل بول ومزرعة، سونار، وتحليل PSA للرجال حسب العمر وتقييم الطبيب.
+
+  - code: urinary_retention
+    ar: عدم القدرة على التبول نهائيًا
+    group: urinary
+    specificity: specific
+    src: [43]
+    db: []
+    synonyms: [احتباس البول, مش قادر اعمل حمام]
+    desc: امتلاء المثانة مع عدم القدرة على إخراج البول.
+    other_causes: تضخم البروستاتا، بعض الأدوية، الإمساك الشديد.
+    when_eval: حالة طارئة تحتاج الطوارئ فورًا.
+    specialty: طوارئ ثم مسالك بولية
+    tests: تركيب قسطرة لتفريغ المثانة ثم الفحص.
+
+  - code: abnormal_vaginal_bleeding
+    ar: نزيف مهبلي غير طبيعي (بين الدورات أو بعد العلاقة الزوجية أو دورات غزيرة جدًا)
+    group: female
+    specificity: specific
+    anatomy: uterus
+    episodic: true
+    db: [30]
+    src: [22, 78, 79]
+    synonyms: [نزيف بين الدورات, نزيف بعد الجماع, دورة غزيرة]
+    desc: نزيف في غير موعد الدورة، أو بعد العلاقة الزوجية، أو دورات طويلة وغزيرة جدًا.
+    other_causes: اضطرابات الهرمونات، الأورام الليفية، الالتهابات، وسائل منع الحمل.
+    when_eval: إذا تكرر، أو حدث بعد العلاقة الزوجية، أو بعد سن الأربعين.
+    specialty: طبيب نساء
+    tests: كشف نسائي، مسحة عنق الرحم، سونار مهبلي.
+
+  - code: postmenopausal_bleeding
+    ar: نزيف بعد انقطاع الدورة الشهرية (سن اليأس)
+    group: female
+    specificity: specific
+    anatomy: uterus
+    db: [30]
+    src: [22, 75]
+    synonyms: [نزيف بعد سن اليأس, دم بعد انقطاع الدورة]
+    desc: أي نزيف أو تبقيع بعد مرور 12 شهرًا على انقطاع الدورة.
+    other_causes: ضمور بطانة المهبل، العلاج الهرموني، الزوائد اللحمية الحميدة.
+    when_eval: يحتاج دائمًا تقييمًا من طبيب النساء.
+    specialty: طبيب نساء
+    tests: سونار مهبلي لقياس سمك بطانة الرحم، وقد تلزم عينة.
+
+  - code: vaginal_discharge
+    ar: إفرازات مهبلية غير معتادة أو كريهة الرائحة
+    group: female
+    specificity: nonspecific
+    anatomy: uterus
+    src: [23, 77]
+    db: []
+    synonyms: [إفرازات, افرازات بريحة]
+    desc: تغير في كمية أو لون أو رائحة الإفرازات.
+    other_causes: الالتهابات الفطرية أو البكتيرية (الأكثر شيوعًا).
+    when_eval: إذا استمرت رغم العلاج أو ظهرت بعد انقطاع الدورة.
+    specialty: طبيب نساء
+    tests: كشف نسائي، مسحة.
+
+  - code: pelvic_pain
+    ar: ألم في الحوض (أسفل البطن)
+    group: female
+    specificity: nonspecific
+    episodic: true
+    db: [36]
+    src: [24, 73, 76]
+    synonyms: [وجع تحت البطن, ألم الحوض, pelvic pain]
+    desc: ألم مستمر أو متكرر في أسفل البطن والحوض.
+    other_causes: التهابات الحوض، الأكياس، بطانة الرحم المهاجرة، الدورة الشهرية.
+    when_eval: إذا استمر أكثر من 3 أسابيع أو تكرر معظم الأيام.
+    specialty: طبيب نساء
+    tests: كشف، سونار على الحوض.
+
+  - code: testicular_lump
+    ar: كتلة أو تورم أو تغير في شكل/ملمس الخصية
+    group: male
+    specificity: specific
+    anatomy: testes
+    modules: [lump]
+    db: [1]
+    src: []
+    synonyms: [ورم في الخصية, تورم الخصية, testicular lump]
+    desc: تورم أو كتلة صلبة في الخصية أو ثقل في كيس الصفن، غالبًا غير مؤلم.
+    other_causes: دوالي الخصية، القيلة المائية، التهاب البربخ.
+    when_eval: أي تغير في الخصية يحتاج تقييمًا من طبيب.
+    specialty: طبيب مسالك بولية (ذكورة)
+    tests: فحص سريري، سونار على الخصية.
+
+  - code: hematospermia_ejaculation
+    ar: دم في السائل المنوي أو ألم عند القذف
+    group: male
+    specificity: specific
+    anatomy: prostate
+    src: [48, 50]
+    db: []
+    synonyms: [دم في المني, ألم القذف]
+    desc: لون أحمر أو بني في السائل المنوي، أو ألم أثناء القذف.
+    other_causes: التهاب البروستاتا (الأكثر شيوعًا)، بعد إجراء طبي.
+    when_eval: إذا تكرر أو حدث بعد سن الأربعين.
+    specialty: طبيب مسالك بولية
+    tests: تحليل بول، فحص البروستاتا، PSA حسب تقييم الطبيب.
+
+  - code: skin_lesion
+    ar: شامة جديدة أو متغيرة، أو بقعة/حبة على الجلد لا تلتئم
+    group: skin
+    specificity: specific
+    modules: [skin_checklist]
+    db: [42]
+    src: [80, 81, 82, 83, 84, 85]
+    synonyms: [شامة, حسنة, حبة في الجلد, جرح لا يلتئم, mole]
+    desc: شامة تغير حجمها أو شكلها أو لونها، أو حبة لؤلؤية، أو بقعة متقشرة تنزف أو لا تلتئم.
+    other_causes: الشامات الحميدة، الثآليل، التقرن الدهني، الأكزيما.
+    when_eval: إذا تغيرت الشامة، أو كانت غير منتظمة، أو لم تلتئم البقعة خلال 3 إلى 4 أسابيع.
+    specialty: طبيب جلدية
+    tests: فحص بالمنظار الجلدي (ديرموسكوب)، وقد تلزم عينة.
+    self_care: واقي شمس وتجنب الشمس وقت الظهيرة، وتصوير الشامة شهريًا للمقارنة.
+
+  - code: soft_lump
+    ar: كتلة تحت الجلد (في الذراع أو الساق أو الجذع)
+    group: musculoskeletal
+    specificity: specific
+    modules: [lump]
+    db: []
+    src: [86, 93]
+    synonyms: [ورم تحت الجلد, كتلة في الرجل, كتلة في الدراع, lump]
+    desc: كتلة يمكن تحسسها تحت الجلد، قد تكون غير مؤلمة.
+    other_causes: الأورام الدهنية الحميدة (شائعة جدًا)، الأكياس الدهنية، الخراج.
+    when_eval: إذا كانت تكبر، أو أكبر من 5 سم، أو صلبة وثابتة، أو عميقة.
+    specialty: جراحة عامة أو عظام
+    tests: سونار على الكتلة، وقد يلزم رنين أو عينة.
+
+  - code: fracture_no_injury
+    ar: كسر في العظم بدون إصابة واضحة
+    group: musculoskeletal
+    specificity: specific
+    src: [88]
+    db: []
+    synonyms: [كسر بدون وقعة]
+    desc: كسر يحدث مع حركة بسيطة أو بدون سبب.
+    other_causes: هشاشة العظام (الأكثر شيوعًا خاصة بعد انقطاع الطمث أو مع الكورتيزون).
+    when_eval: يحتاج تقييمًا طبيًا.
+    specialty: طبيب عظام
+    tests: أشعة سينية، قياس كثافة العظام، الكالسيوم.
+
+  - code: limb_pain_swelling
+    ar: ألم أو تورم مستمر في عظام الذراع أو الساق (خاصة ليلًا)
+    group: musculoskeletal
+    specificity: specific
+    db: [44]
+    src: [87]
+    synonyms: [ألم في الرجل بالليل, تورم في العظمة]
+    desc: ألم أو انتفاخ حول عظمة في الذراع أو الساق لا يرتبط بإصابة، وقد يزداد ليلًا.
+    other_causes: الإصابات الرياضية، آلام النمو عند المراهقين، الالتهابات.
+    when_eval: إذا استمر أكثر من أسبوعين، أو أيقظك من النوم، أو صاحبه تورم.
+    specialty: طبيب عظام
+    tests: أشعة سينية على العظمة.
+
+  - code: neuro_deficit
+    ar: ضعف أو تنميل في جانب من الجسم، أو اضطراب في الكلام أو الرؤية أو التوازن
+    group: neuro
+    specificity: specific
+    modules: [neuro_features]
+    src: []
+    db: []
+    synonyms: [تنميل, ضعف في الإيد, الكلام تقيل, زغللة, عدم اتزان]
+    desc: فقدان قوة أو إحساس، أو صعوبة في الكلام أو الرؤية أو المشي.
+    other_causes: الجلطات الدماغية، الصداع النصفي، الانزلاق الغضروفي، نقص ب12.
+    when_eval: الحدوث المفاجئ يحتاج الطوارئ فورًا؛ التدهور التدريجي يحتاج طبيب مخ وأعصاب في أقرب وقت.
+    specialty: طوارئ / مخ وأعصاب
+    tests: فحص عصبي، أشعة رنين أو مقطعية على المخ.
+
+  - code: dizziness
+    ar: دوخة
+    group: neuro
+    specificity: nonspecific
+    episodic: true
+    db: [6]
+    src: []
+    synonyms: [دوخة, دوار, dizziness]
+    desc: إحساس بعدم الاتزان أو أن الأشياء تدور.
+    other_causes: انخفاض الضغط، الأنيميا، الأذن الداخلية، الجفاف، نقص السكر.
+    when_eval: إذا تكررت أو صاحبها إغماء أو ضعف.
+    specialty: طبيب باطنة أو أنف وأذن
+    tests: قياس الضغط، صورة دم، سكر.
+    self_care: سوائل كافية، القيام ببطء من الجلوس.
+
+  - code: one_leg_swelling
+    ar: ألم وتورم في ساق واحدة (احمرار وسخونة)
+    group: general
+    specificity: specific
+    src: [125]
+    db: []
+    synonyms: [جلطة في الرجل, رجل واحدة وارمة]
+    desc: تورم مؤلم في ساق واحدة مع دفء أو احمرار، وقد يكون علامة جلطة في الأوردة.
+    other_causes: التهاب الجلد، تمزق عضلي، كيس خلف الركبة.
+    when_eval: يحتاج تقييمًا عاجلًا في نفس اليوم.
+    specialty: طوارئ / أوعية دموية
+    tests: سونار دوبلر على الأوردة، تحليل D-dimer.

@@ -1,0 +1,14 @@
+# pinned to the versions the test-suite was run with
+fastapi==0.168.0
+uvicorn[standard]==0.54.0
+psycopg==3.3.10
+psycopg-pool==3.3.4
+psycopg-binary==3.3.10
+pydantic==2.13.5
+pydantic-settings==2.16.4
+email-validator==2.4.0
+PyYAML==6.0.3
+httpx==0.29.0
+argon2-cffi==25.1.0
+pytest==9.1.1
+respx==0.23.1

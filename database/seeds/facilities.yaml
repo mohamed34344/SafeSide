@@ -1,0 +1,62 @@
+# Egypt care directory. Every entry carries the page it was checked against and
+# the check date. Imported as review_status = Pending: an admin must re-check
+# phones/addresses periodically (they change) and mark them Verified.
+# Do NOT add entries without an official or reputable source_url.
+facilities:
+  - name_ar: الإسعاف المصري
+    name_en: Egyptian Ambulance Organization
+    kind: emergency
+    services: [emergency]
+    audience_ar: للجميع — الحالات الطارئة، والخدمة مجانية
+    governorate: جميع المحافظات
+    phone: "123"
+    source_url: https://www.masrawy.com/emergency-numbers
+    last_checked: 2026-12-13
+
+  - name_ar: المعهد القومي للأورام — جامعة القاهرة
+    name_en: National Cancer Institute, Cairo University
+    kind: university
+    services: [diagnostics, oncology, consultation]
+    audience_ar: جميع الأعمار وأنواع الأورام؛ الخدمات العلاجية مجانية وفق ما تعلنه الجامعة
+    governorate: القاهرة
+    address_ar: فم الخليج، القاهرة (المقر الرئيسي)، مع فرع جديد بالشيخ زايد (500500)
+    website: https://nci.cu.edu.eg
+    source_url: https://www.maspero.eg/egypt/2024/10/20/815313/جامعة-القاهرة-توفير-متطلبات-التوسعات-بمستشفيات-معهد-الأورام
+    last_checked: 2026-12-13
+
+  - name_ar: مؤسسة ومستشفى بهية للاكتشاف المبكر وعلاج سرطان الثدي
+    name_en: Baheya Foundation for Early Detection & Treatment of Breast Cancer
+    kind: charity
+    services: [screening, diagnostics, oncology]
+    audience_ar: السيدات — الكشف المبكر وعلاج سرطان الثدي مجانًا
+    governorate: الجيزة (الهرم، الشيخ زايد) والقاهرة الجديدة
+    address_ar: 4 شارع العلوبة، متفرع من شارع الهرم، الجيزة
+    phone: "16602"
+    website: https://baheya.org
+    source_url: https://baheya.org/en/hospital/1
+    last_checked: 2026-12-13
+    notes_ar: الحجز عبر الخط الساخن 16602 بعد أسئلة مبدئية لتحديد العيادة المناسبة.
+
+  - name_ar: المبادرة الرئاسية لدعم صحة المرأة المصرية (وزارة الصحة والسكان)
+    name_en: Presidential Initiative for Women's Health (MoHP)
+    kind: national_program
+    services: [screening]
+    audience_ar: السيدات — فحص مجاني للكشف المبكر عن سرطان الثدي في وحدات الرعاية الأولية
+    governorate: جميع المحافظات (3663 وحدة صحية و102 مستشفى للفحوص المتقدمة)
+    phone: "15335"
+    website: http://www.100millionseha.eg
+    source_url: https://www.masrawy.com/news/news_egypt/details/2026/1/23/2930517/-الصحة-66-4-مليون-زيارة-ضمن-مبادرة-رئيس-الجمهورية-لدعم-صحة-المرأة
+    last_checked: 2026-12-13
+    notes_ar: يمكن الاستفسار أيضًا عبر الرقم 105.
+
+  - name_ar: مستشفى سرطان الأطفال مصر 57357
+    name_en: Children's Cancer Hospital Egypt 57357
+    kind: charity
+    services: [diagnostics, oncology]
+    audience_ar: الأطفال والمراهقون فقط — علاج مجاني
+    governorate: القاهرة
+    address_ar: سكة الإمام، زينهم، السيدة زينب، القاهرة
+    phone: "19057"
+    website: https://www.57357.org
+    source_url: https://57357.org/?p=314357
+    last_checked: 2026-12-13

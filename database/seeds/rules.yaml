@@ -1,0 +1,552 @@
+# Machine-readable rules for the assessment engine.
+# Imported into evidence_records (kind = red_flag | guideline_rule), review_status = Pending.
+#
+# Condition language (same for red flags and guideline rules):
+#   {c: code}                 symptom concept reported AND unexplained (user did not name a known cause)
+#   {c: code, any_cause: true} reported, explained or not
+#   {c: code, persistent: true}  ... and lasting >= 21 days
+#   {c: code, attr: {key: [values]}}  a module answer of that concept matches
+#   {fact: name}              a profile/risk fact is true (ever_smoked, postmenopausal, ...)
+#   {age_gte: n} / {age_lt: n}
+#   {anatomy: organ}
+#   {and: [...]} / {or: [...]} / {not: {...}}
+#   {at_least: n, of: [...]}
+#
+# SAFETY DESIGN: red flags push users TOWARD care, so they are always active
+# (they are never hidden because of review status). Guideline rules make claims
+# about cancer, so the engine only uses them when Verified (or DEMO_MODE).
+
+sources:
+  nice_ng12:
+    name: "NICE NG12 — Suspected cancer: recognition and referral (updated 2026)"
+    url: https://www.nice.org.uk/guidance/ng12/chapter/Recommendations-organised-by-site-of-cancer
+    type: clinical_guideline
+    reliability: high
+  nhs_cough_blood:
+    name: NHS — Coughing up blood
+    url: https://www.nhs.uk/symptoms/coughing-up-blood/
+    type: official_health_org
+    reliability: high
+  nhs_vomit_blood:
+    name: NHS — Vomiting blood
+    url: https://www.nhs.uk/symptoms/vomiting-blood/
+    type: official_health_org
+    reliability: high
+  nhs_rectal_bleeding:
+    name: NHS — Bleeding from the bottom
+    url: https://www.nhs.uk/symptoms/bleeding-from-the-bottom-rectal-bleeding/
+    type: official_health_org
+    reliability: high
+  nhs_blood_urine:
+    name: NHS — Blood in urine
+    url: https://www.nhs.uk/symptoms/blood-in-urine/
+    type: official_health_org
+    reliability: high
+  nhs_chest_pain:
+    name: NHS — Chest pain
+    url: https://www.nhs.uk/symptoms/chest-pain/
+    type: official_health_org
+    reliability: high
+  nhs_breathless:
+    name: NHS — Shortness of breath
+    url: https://www.nhs.uk/conditions/shortness-of-breath/
+    type: official_health_org
+    reliability: high
+  nhs_jaundice:
+    name: NHS — Jaundice
+    url: https://www.nhs.uk/conditions/jaundice/
+    type: official_health_org
+    reliability: high
+  nhs_stroke:
+    name: NHS — Stroke symptoms
+    url: https://www.nhs.uk/conditions/stroke/symptoms/
+    type: official_health_org
+    reliability: high
+  nhs_urinary_retention:
+    name: NHS Scotland Emergency Medicine — Patient advice leaflet, urinary retention
+    url: https://www.cem.scot.nhs.uk/forms/patientadvice/urinret.pdf
+    type: official_health_org
+    reliability: high
+
+red_flags:
+  - id: rf_hemoptysis_major
+    level: emergency
+    source: nhs_cough_blood
+    when: {or: [
+      {c: hemoptysis, any_cause: true, attr: {amount: [more]}},
+      {c: hemoptysis, any_cause: true, attr: {with: [breathing, heartbeat, chest_pain]}}
+    ]}
+    symptom_ar: الكحة المصحوبة بكمية من الدم أكثر من نقاط أو خيوط، أو المصحوبة بصعوبة في التنفس أو ألم في الصدر
+    message_ar: توجّه إلى أقرب طوارئ الآن أو اتصل بالإسعاف (123). لا تقُد السيارة بنفسك.
+  - id: rf_hemoptysis_minor
+    level: urgent
+    source: nhs_cough_blood
+    when: {c: hemoptysis, any_cause: true}
+    symptom_ar: ظهور نقاط أو خيوط دم مع الكحة
+    message_ar: يحتاج هذا العرض تقييمًا طبيًا عاجلًا (اليوم أو غدًا) لدى طبيب صدر أو طوارئ.
+  - id: rf_hematemesis_major
+    level: emergency
+    source: nhs_vomit_blood
+    when: {or: [
+      {c: hematemesis, any_cause: true, attr: {with: [unwell, confused, faint, fast_breathing, clammy, abdominal_pain, black_stool]}},
+      {and: [{c: hematemesis, any_cause: true}, {c: black_stool, any_cause: true}]}
+    ]}
+    symptom_ar: القيء الدموي المصحوب بدوخة أو إغماء أو تشوش أو تنفس سريع أو برودة الجلد أو ألم في البطن أو براز أسود
+    message_ar: توجّه إلى أقرب طوارئ الآن أو اتصل بالإسعاف (123). لا تقُد السيارة بنفسك، واصطحب أدويتك معك.
+  - id: rf_hematemesis_minor
+    level: urgent
+    source: nhs_vomit_blood
+    when: {c: hematemesis, any_cause: true}
+    symptom_ar: القيء المصحوب بدم حتى لو توقف
+    message_ar: يحتاج تقييمًا طبيًا عاجلًا في نفس اليوم حتى لو توقف القيء ولا توجد أعراض أخرى.
+  - id: rf_rectal_bleeding_major
+    level: emergency
+    source: nhs_rectal_bleeding
+    when: {c: rectal_bleeding, any_cause: true, attr: {pattern: [nonstop, clots]}}
+    symptom_ar: نزيف شرجي مستمر لا يتوقف أو بكمية كبيرة أو جلطات دم كبيرة
+    message_ar: توجّه إلى أقرب طوارئ الآن أو اتصل بالإسعاف (123).
+  - id: rf_black_stool
+    level: urgent
+    source: nhs_rectal_bleeding
+    when: {or: [{c: black_stool, any_cause: true}, {c: rectal_bleeding, any_cause: true, attr: {pattern: [dark, bloody_diarrhea]}}]}
+    symptom_ar: براز أسود أو أحمر داكن، أو إسهال مصحوب بدم
+    message_ar: يحتاج تقييمًا طبيًا عاجلًا (اليوم أو غدًا).
+  - id: rf_chest_pain
+    level: emergency
+    source: nhs_chest_pain
+    when: {c: chest_pain, any_cause: true, attr: {features: [sudden_persistent, spreading, with_sweating_or_breathless]}}
+    symptom_ar: ألم مفاجئ في الصدر لا يزول، أو ينتشر للذراع أو الرقبة أو الفك أو الظهر، أو مصحوب بتعرق أو غثيان أو ضيق تنفس
+    message_ar: اتصل بالإسعاف (123) فورًا أو توجه لأقرب طوارئ.
+  - id: rf_dyspnea_severe
+    level: emergency
+    source: nhs_breathless
+    when: {c: dyspnea, any_cause: true, attr: {severity: [cant_speak, blue_lips, chest_tight, confused]}}
+    symptom_ar: ضيق تنفس شديد (صعوبة في الكلام، أو ازرقاق الشفاه، أو ثقل في الصدر، أو تشوش مفاجئ)
+    message_ar: اتصل بالإسعاف (123) فورًا أو توجه لأقرب طوارئ.
+  - id: rf_jaundice
+    level: urgent
+    source: nhs_jaundice
+    when: {c: jaundice, any_cause: true}
+    symptom_ar: اصفرار الجلد أو بياض العينين
+    message_ar: يحتاج تقييمًا طبيًا عاجلًا (اليوم أو غدًا) لدى طبيب باطنة.
+  - id: rf_hematuria
+    level: urgent
+    source: nhs_blood_urine
+    when: {c: hematuria, any_cause: true}
+    symptom_ar: دم في البول
+    message_ar: يحتاج تقييمًا طبيًا عاجلًا، حتى لو كانت الكمية قليلة أو اختفى الدم.
+  - id: rf_urinary_retention
+    level: emergency
+    source: nhs_urinary_retention
+    when: {or: [{c: urinary_retention, any_cause: true}, {c: hematuria, any_cause: true, attr: {features: [cannot_pass]}}]}
+    symptom_ar: عدم القدرة على التبول نهائيًا
+    message_ar: توجّه إلى أقرب طوارئ الآن؛ احتباس البول يحتاج تدخلًا فوريًا.
+  - id: rf_stroke
+    level: emergency
+    source: nhs_stroke
+    when: {c: neuro_deficit, any_cause: true, attr: {onset: [sudden]}}
+    symptom_ar: ضعف أو تنميل مفاجئ، أو ميل الوجه، أو صعوبة مفاجئة في الكلام
+    message_ar: اتصل بالإسعاف (123) فورًا؛ هذه قد تكون علامات جلطة دماغية والوقت مهم جدًا، حتى لو اختفت الأعراض.
+  - id: rf_one_leg
+    level: urgent
+    source: nhs_breathless
+    when: {c: one_leg_swelling, any_cause: true}
+    symptom_ar: ألم وتورم في ساق واحدة
+    message_ar: يحتاج تقييمًا طبيًا عاجلًا في نفس اليوم لاستبعاد جلطة في أوردة الساق. إذا صاحبه ضيق تنفس أو ألم في الصدر، اتصل بالإسعاف (123).
+  - id: rf_leg_plus_breath
+    level: emergency
+    source: nhs_breathless
+    when: {and: [{c: one_leg_swelling, any_cause: true}, {or: [{c: dyspnea, any_cause: true}, {c: chest_pain, any_cause: true}]}]}
+    symptom_ar: تورم ساق واحدة مع ضيق تنفس أو ألم في الصدر
+    message_ar: اتصل بالإسعاف (123) فورًا.
+  - id: rf_bleeding_bruising
+    level: urgent
+    source: nice_ng12
+    when: {c: bleeding_bruising}
+    symptom_ar: كدمات أو نزيف أو نقاط حمراء على الجلد بدون سبب واضح
+    message_ar: يحتاج تحليل صورة دم كاملة في أقرب وقت (خلال 48 ساعة).
+
+# NICE NG12 rules. action: refer | consider_refer | urgent_test | consider_urgent_test | consider_test
+# path C = "association that warrants checking a specific cancer"; path B = "needs evaluation, test named".
+guideline_rules:
+  # ---------------- Lung ----------------
+  - id: ng12_1.1.1
+    cancer: lung
+    action: refer
+    path: C
+    when: {and: [{age_gte: 40}, {c: hemoptysis}]}
+    why_ar: الكحة المصحوبة بدم بدون سبب معروف بعد سن الأربعين
+    tests_ar: أشعة سينية على الصدر، وأشعة مقطعية حسب تقييم الطبيب
+    specialty_ar: طبيب صدر
+  - id: ng12_1.1.2
+    cancer: lung
+    action: urgent_test
+    path: C
+    when: {and: [{age_gte: 40}, {or: [
+      {at_least: 2, of: [{c: cough}, {c: fatigue}, {c: dyspnea}, {c: chest_pain}, {c: weight_loss}, {c: appetite_loss}]},
+      {and: [{fact: ever_smoked}, {at_least: 1, of: [{c: cough}, {c: fatigue}, {c: dyspnea}, {c: chest_pain}, {c: weight_loss}, {c: appetite_loss}]}]}
+    ]}]}
+    why_ar: اجتماع عرضين أو أكثر (كحة، تعب، ضيق تنفس، ألم صدر، نقص وزن، فقدان شهية) بعد سن الأربعين، أو عرض واحد منها لدى مدخن حالي أو سابق
+    tests_ar: أشعة سينية عاجلة على الصدر
+    specialty_ar: طبيب صدر
+  - id: ng12_1.1.3
+    cancer: lung
+    action: consider_urgent_test
+    path: B
+    when: {and: [{age_gte: 40}, {or: [{c: recurrent_chest_infection, persistent: true}, {c: lymph_nodes, persistent: true, attr: {location: [neck]}}]}]}
+    why_ar: التهابات صدرية متكررة أو تضخم غدد الرقبة المستمر بعد سن الأربعين
+    tests_ar: أشعة سينية على الصدر
+    specialty_ar: طبيب صدر
+  # ---------------- Oesophagus & stomach ----------------
+  - id: ng12_1.2.1
+    cancer: esophagus
+    action: refer
+    path: C
+    when: {or: [{c: dysphagia}, {and: [{age_gte: 55}, {c: weight_loss}, {or: [{c: abdominal_pain, attr: {location: [upper]}}, {c: dyspepsia_reflux}]}]}]}
+    why_ar: صعوبة البلع بدون سبب معروف، أو نقص الوزن مع ألم أعلى البطن أو الحموضة بعد سن 55
+    tests_ar: منظار جهاز هضمي علوي
+    specialty_ar: طبيب جهاز هضمي ومناظير
+  - id: ng12_1.2.7
+    cancer: stomach
+    action: refer
+    path: C
+    when: {or: [{c: dysphagia}, {and: [{age_gte: 55}, {c: weight_loss}, {or: [{c: abdominal_pain, attr: {location: [upper]}}, {c: dyspepsia_reflux}]}]}]}
+    why_ar: صعوبة البلع بدون سبب معروف، أو نقص الوزن مع ألم أعلى البطن أو الحموضة بعد سن 55
+    tests_ar: منظار جهاز هضمي علوي
+    specialty_ar: طبيب جهاز هضمي ومناظير
+  - id: ng12_1.2.6
+    cancer: stomach
+    action: consider_refer
+    path: C
+    when: {c: abdominal_mass, attr: {location: [upper]}}
+    why_ar: كتلة محسوسة أعلى البطن
+    tests_ar: أشعة مقطعية أو منظار حسب تقييم الطبيب
+    specialty_ar: طبيب جهاز هضمي
+  - id: ng12_1.2.3
+    cancer: stomach
+    action: consider_test
+    path: B
+    when: {and: [{age_gte: 55}, {c: nausea_vomiting}, {or: [{c: weight_loss}, {c: dyspepsia_reflux}, {c: abdominal_pain, attr: {location: [upper]}}]}]}
+    why_ar: غثيان أو قيء مع نقص وزن أو حموضة أو ألم أعلى البطن بعد سن 55
+    tests_ar: منظار جهاز هضمي علوي (غير عاجل)
+    specialty_ar: طبيب جهاز هضمي
+  # ---------------- Pancreas / liver ----------------
+  - id: ng12_1.2.4
+    cancer: pancreas
+    action: refer
+    path: C
+    when: {and: [{age_gte: 40}, {c: jaundice}]}
+    why_ar: اصفرار الجلد أو العينين بعد سن الأربعين
+    tests_ar: وظائف كبد، سونار وأشعة مقطعية على البطن
+    specialty_ar: طبيب جهاز هضمي أو كبد
+  - id: ng12_1.2.5
+    cancer: pancreas
+    action: consider_urgent_test
+    path: C
+    when: {and: [{age_gte: 60}, {c: weight_loss}, {or: [{c: bowel_change}, {c: back_pain}, {c: abdominal_pain}, {c: nausea_vomiting}, {c: new_diabetes}]}]}
+    why_ar: نقص الوزن بعد سن الستين مع إسهال أو إمساك أو ألم ظهر أو بطن أو غثيان أو سكري جديد
+    tests_ar: أشعة مقطعية عاجلة على البطن (أو سونار إن لم تتوفر)
+    specialty_ar: طبيب جهاز هضمي
+  - id: ng12_1.2.11
+    cancer: liver
+    action: consider_urgent_test
+    path: C
+    when: {c: abdominal_mass, attr: {location: [upper, right_upper]}}
+    why_ar: كتلة محسوسة أعلى البطن
+    tests_ar: سونار عاجل على البطن
+    specialty_ar: طبيب كبد أو جهاز هضمي
+  # ---------------- Colorectal ----------------
+  - id: ng12_1.3.1
+    cancer: colorectal
+    action: urgent_test
+    path: C
+    when: {or: [
+      {c: abdominal_mass},
+      {c: bowel_change, persistent: true},
+      {and: [{c: pallor_anemia}, {fact: iron_deficiency_known}]},
+      {and: [{age_gte: 40}, {c: weight_loss}, {c: abdominal_pain}]},
+      {and: [{age_lt: 50}, {c: rectal_bleeding}, {or: [{c: abdominal_pain}, {c: weight_loss}]}]},
+      {and: [{age_gte: 50}, {or: [{c: rectal_bleeding}, {c: abdominal_pain, persistent: true}, {c: weight_loss}]}]},
+      {and: [{age_gte: 60}, {c: pallor_anemia}]}
+    ]}
+    why_ar: تغير مستمر في الإخراج، أو نزيف شرجي أو ألم بطن أو نقص وزن حسب العمر، أو أنيميا نقص الحديد، أو كتلة في البطن
+    tests_ar: تحليل الدم الخفي الكمي في البراز (FIT) لتحديد الحاجة لمنظار قولون
+    specialty_ar: طبيب جهاز هضمي
+  # ---------------- Breast ----------------
+  - id: ng12_1.4.1a
+    cancer: breast
+    action: refer
+    path: C
+    when: {and: [{age_gte: 30}, {c: breast_lump}]}
+    why_ar: كتلة في الثدي بدون سبب معروف بعد سن الثلاثين
+    tests_ar: فحص سريري، ماموجرام وسونار، وعينة عند الحاجة
+    specialty_ar: جراحة الثدي
+  - id: ng12_1.4.1b
+    cancer: breast
+    action: refer
+    path: C
+    when: {and: [{age_gte: 50}, {c: nipple_change, attr: {side: [one]}}]}
+    why_ar: إفرازات أو انقلاب أو تغير في حلمة واحدة بعد سن الخمسين
+    tests_ar: فحص سريري، ماموجرام وسونار
+    specialty_ar: جراحة الثدي
+  - id: ng12_1.4.2
+    cancer: breast
+    action: consider_refer
+    path: C
+    when: {or: [{c: breast_change}, {and: [{age_gte: 30}, {c: axillary_lump}]}]}
+    why_ar: تغيرات في جلد الثدي، أو كتلة في الإبط بدون سبب بعد سن الثلاثين
+    tests_ar: فحص سريري، ماموجرام وسونار
+    specialty_ar: جراحة الثدي
+  - id: ng12_1.4.3
+    cancer: breast
+    action: consider_test
+    path: B
+    when: {and: [{age_lt: 30}, {c: breast_lump}]}
+    why_ar: كتلة في الثدي قبل سن الثلاثين (غالبًا حميدة لكن تحتاج تقييمًا)
+    tests_ar: فحص سريري وسونار
+    specialty_ar: جراحة الثدي
+  # ---------------- Ovary ----------------
+  - id: ng12_1.5.2
+    cancer: ovary
+    action: urgent_test
+    path: C
+    when: {and: [{anatomy: ovaries}, {at_least: 1, of: [
+      {c: bloating, persistent: true}, {c: early_satiety, persistent: true}, {c: appetite_loss, persistent: true},
+      {c: pelvic_pain, persistent: true}, {c: abdominal_pain, persistent: true, attr: {location: [lower, all]}}, {c: urinary_symptoms, persistent: true}]}]}
+    why_ar: انتفاخ مستمر، أو شبع سريع، أو ألم في الحوض أو أسفل البطن، أو إلحاح بولي يتكرر معظم الأيام
+    tests_ar: تحليل CA125 (من سن 40) وسونار على البطن والحوض
+    specialty_ar: طبيب نساء
+  - id: ng12_1.5.3
+    cancer: ovary
+    action: consider_test
+    path: B
+    when: {and: [{anatomy: ovaries}, {or: [{c: weight_loss}, {c: fatigue, persistent: true}, {c: bowel_change, persistent: true}]}]}
+    why_ar: نقص وزن أو تعب أو تغير في الإخراج بدون سبب
+    tests_ar: تحليل CA125 وسونار حسب العمر وتقييم الطبيب
+    specialty_ar: طبيب نساء أو باطنة
+  # ---------------- Endometrium ----------------
+  - id: ng12_1.5.12
+    cancer: uterus
+    action: refer
+    path: C
+    when: {and: [{age_gte: 55}, {c: postmenopausal_bleeding}]}
+    why_ar: نزيف بعد انقطاع الدورة بعد سن 55
+    tests_ar: سونار مهبلي وعينة من بطانة الرحم
+    specialty_ar: طبيب نساء
+  - id: ng12_1.5.14
+    cancer: uterus
+    action: consider_refer
+    path: C
+    when: {and: [{age_lt: 55}, {c: postmenopausal_bleeding}]}
+    why_ar: نزيف بعد انقطاع الدورة
+    tests_ar: سونار مهبلي
+    specialty_ar: طبيب نساء
+  - id: ng12_1.5.13
+    cancer: uterus
+    action: consider_urgent_test
+    path: C
+    when: {and: [{age_gte: 55}, {c: vaginal_discharge}]}
+    why_ar: إفرازات مهبلية غير معتادة لأول مرة بعد سن 55
+    tests_ar: سونار مهبلي عاجل
+    specialty_ar: طبيب نساء
+  # ---------------- Urological ----------------
+  - id: ng12_1.6.2
+    cancer: prostate
+    action: consider_test
+    path: B
+    when: {and: [{anatomy: prostate}, {or: [{c: urinary_symptoms}, {c: hematuria, attr: {visible: ['yes']}}]}]}
+    why_ar: أعراض في التبول أو دم مرئي في البول
+    tests_ar: تحليل PSA وفحص البروستاتا بالإصبع (حسب العمر وتقييم الطبيب)
+    specialty_ar: طبيب مسالك بولية
+  - id: ng12_1.6.4
+    cancer: bladder
+    action: refer
+    path: C
+    when: {and: [{age_gte: 45}, {c: hematuria, attr: {visible: ['yes']}}]}
+    why_ar: دم مرئي في البول بدون التهاب بعد سن 45 (أو استمر بعد علاج الالتهاب)
+    tests_ar: تحليل بول، منظار مثانة، أشعة على المسالك
+    specialty_ar: طبيب مسالك بولية
+  - id: ng12_1.6.5
+    cancer: bladder
+    action: consider_test
+    path: B
+    when: {and: [{age_gte: 60}, {fact: recurrent_uti}]}
+    why_ar: التهابات بولية متكررة بعد سن الستين
+    tests_ar: تقييم غير عاجل لدى طبيب المسالك
+    specialty_ar: طبيب مسالك بولية
+  - id: ng12_1.6.6
+    cancer: kidney
+    action: refer
+    path: C
+    when: {and: [{age_gte: 45}, {c: hematuria, attr: {visible: ['yes']}}]}
+    why_ar: دم مرئي في البول بدون التهاب بعد سن 45
+    tests_ar: سونار أو أشعة مقطعية على الكلى
+    specialty_ar: طبيب مسالك بولية
+  - id: ng12_1.6.7
+    cancer: testis
+    action: consider_refer
+    path: C
+    when: {and: [{anatomy: testes}, {c: testicular_lump, attr: {painful: ['no']}}]}
+    why_ar: تضخم أو تغير غير مؤلم في شكل أو ملمس الخصية
+    tests_ar: سونار على الخصية
+    specialty_ar: طبيب مسالك بولية
+  - id: ng12_1.6.8
+    cancer: testis
+    action: consider_urgent_test
+    path: C
+    when: {and: [{anatomy: testes}, {c: testicular_lump, persistent: true}]}
+    why_ar: أعراض مستمرة في الخصية بدون سبب
+    tests_ar: سونار عاجل على الخصية
+    specialty_ar: طبيب مسالك بولية
+  # ---------------- Skin ----------------
+  - id: ng12_1.7.1
+    cancer: skin
+    action: refer
+    path: C
+    when: {c: skin_lesion, any_cause: true, attr: {seven_point_score_gte3: ['yes']}}
+    why_ar: شامة أو بقعة صبغية حصلت على 3 نقاط أو أكثر في قائمة العلامات السبع (تغير الحجم أو الشكل أو اللون، القطر 7 مم فأكثر، التهاب، إفرازات، تغير الإحساس)
+    tests_ar: فحص جلدي بالمنظار (ديرموسكوب) وعينة عند الحاجة
+    specialty_ar: طبيب جلدية
+  - id: ng12_1.7.3
+    cancer: skin
+    action: consider_refer
+    path: C
+    when: {c: skin_lesion, any_cause: true, attr: {features: [nodule_growing]}}
+    why_ar: حبة جلدية بارزة صلبة تكبر بسرعة
+    tests_ar: فحص جلدي وعينة
+    specialty_ar: طبيب جلدية
+  - id: ng12_1.7.5
+    cancer: skin
+    action: consider_test
+    path: B
+    when: {c: skin_lesion, any_cause: true, attr: {features: [pearly, nonhealing]}}
+    why_ar: حبة لؤلؤية أو قرحة جلدية لا تلتئم
+    tests_ar: فحص جلدي غير عاجل
+    specialty_ar: طبيب جلدية
+  # ---------------- Head & neck ----------------
+  - id: ng12_1.8.5
+    cancer: thyroid
+    action: consider_refer
+    path: C
+    when: {c: neck_lump}
+    why_ar: كتلة في الغدة الدرقية بدون سبب معروف
+    tests_ar: سونار على الغدة الدرقية ووظائف الغدة، وقد تلزم عينة بالإبرة
+    specialty_ar: طبيب غدد صماء أو أنف وأذن وحنجرة
+  - id: ng12_1.8.1
+    cancer: null
+    action: consider_refer
+    path: B
+    when: {and: [{age_gte: 45}, {c: hoarseness, persistent: true}]}
+    why_ar: بحة مستمرة في الصوت بعد سن 45 (تُقيَّم لاستبعاد أورام الحنجرة)
+    tests_ar: منظار حنجرة
+    specialty_ar: طبيب أنف وأذن وحنجرة
+  - id: ng12_1.8.2
+    cancer: null
+    action: consider_refer
+    path: B
+    when: {c: mouth_ulcer, persistent: true}
+    why_ar: قرحة في الفم تستمر أكثر من 3 أسابيع (تُقيَّم لاستبعاد أورام الفم)
+    tests_ar: فحص الفم وعينة عند الحاجة
+    specialty_ar: طبيب أسنان أو أنف وأذن وحنجرة
+  # ---------------- Blood cancers ----------------
+  - id: ng12_1.10.1
+    cancer: blood
+    action: consider_urgent_test
+    path: B
+    when: {and: [{age_gte: 18}, {or: [{c: pallor_anemia}, {c: fatigue, persistent: true}, {c: fever}, {c: lymph_nodes}, {c: bleeding_bruising}]}]}
+    why_ar: شحوب، أو تعب مستمر، أو حرارة، أو تضخم غدد، أو كدمات ونزيف بدون سبب
+    tests_ar: صورة دم كاملة (CBC) عاجلة
+    specialty_ar: طبيب باطنة أو أمراض دم
+  - id: ng12_1.10.3
+    cancer: blood
+    action: urgent_test
+    path: C
+    when: {and: [{age_lt: 18}, {or: [{c: pallor_anemia}, {c: fatigue, persistent: true}, {c: fever}, {c: lymph_nodes}, {c: bone_pain, persistent: true}, {c: limb_pain_swelling, persistent: true}, {c: bleeding_bruising}]}]}
+    why_ar: لدى من هم دون 18 عامًا، الشحوب أو التعب المستمر أو الحرارة أو تضخم الغدد أو ألم العظام المستمر أو الكدمات تستدعي صورة دم عاجلة
+    tests_ar: صورة دم كاملة (CBC) خلال 48 ساعة
+    specialty_ar: طبيب أطفال أو أمراض دم
+  - id: ng12_1.10.6
+    cancer: blood
+    action: consider_refer
+    path: C
+    when: {c: lymph_nodes, persistent: true}
+    why_ar: تضخم غدد ليمفاوية مستمر بدون سبب، خاصة إذا صاحبه حرارة أو تعرق ليلي أو ضيق تنفس أو حكة أو نقص وزن
+    tests_ar: صورة دم، سونار على الغدد، وعينة عند الحاجة
+    specialty_ar: طبيب باطنة أو أمراض دم
+  - id: ng12_1.10.4
+    cancer: blood
+    action: urgent_test
+    path: C
+    when: {and: [{age_gte: 60}, {or: [{c: bone_pain, persistent: true}, {c: back_pain, persistent: true}, {c: fracture_no_injury}]}]}
+    why_ar: ألم مستمر في العظام أو الظهر أو كسر بدون سبب بعد سن الستين (لاستبعاد المايلوما)
+    tests_ar: صورة دم، كالسيوم، سرعة ترسيب، رحلان كهربائي لبروتينات الدم، والسلاسل الخفيفة الحرة
+    specialty_ar: طبيب باطنة أو أمراض دم
+  # ---------------- Sarcomas ----------------
+  - id: ng12_1.11.4
+    cancer: soft_tissue_sarcoma
+    action: consider_urgent_test
+    path: C
+    when: {and: [{age_gte: 18}, {c: soft_lump, attr: {size_change: [growing]}}]}
+    why_ar: كتلة تحت الجلد بدون سبب وتزداد في الحجم
+    tests_ar: سونار عاجل على الكتلة
+    specialty_ar: جراحة عامة أو جراحة أورام
+  - id: ng12_1.11.6
+    cancer: soft_tissue_sarcoma
+    action: urgent_test
+    path: C
+    when: {and: [{age_lt: 25}, {c: soft_lump, attr: {size_change: [growing]}}]}
+    why_ar: كتلة تحت الجلد تزداد في الحجم لدى صغار السن
+    tests_ar: سونار خلال 48 ساعة
+    specialty_ar: جراحة أطفال أو أورام
+  - id: ng12_1.11.3
+    cancer: bone_sarcoma
+    action: urgent_test
+    path: C
+    when: {and: [{age_lt: 25}, {or: [{c: bone_pain}, {c: limb_pain_swelling}]}]}
+    why_ar: ألم أو تورم في العظام بدون سبب لدى صغار السن
+    tests_ar: أشعة سينية خلال 48 ساعة
+    specialty_ar: طبيب عظام
+  # ---------------- Non-site-specific ----------------
+  - id: ng12_1.13.2
+    cancer: [colorectal, stomach, esophagus, lung, prostate, pancreas, bladder, kidney]
+    action: urgent_test
+    path: C
+    when: {and: [{age_gte: 60}, {c: weight_loss, attr: {pct_gt5: ['yes']}}]}
+    why_ar: فقدان أكثر من 5% من الوزن خلال 6 أشهر بدون سبب بعد سن الستين
+    tests_ar: تقييم شامل عاجل وفحوص حسب الأعراض المصاحبة
+    specialty_ar: طبيب باطنة
+  - id: ng12_1.13.3
+    cancer: [lung, esophagus, stomach, colorectal, pancreas, bladder, kidney]
+    action: urgent_test
+    path: C
+    when: {c: appetite_loss, persistent: true}
+    why_ar: فقدان الشهية المستمر بدون سبب معروف
+    tests_ar: تقييم شامل عاجل وفحوص حسب الأعراض المصاحبة
+    specialty_ar: طبيب باطنة
+  - id: ng12_1.13.4
+    cancer: null
+    action: consider_test
+    path: B
+    when: {c: one_leg_swelling, any_cause: true}
+    why_ar: جلطة الأوردة العميقة قد ترتبط أحيانًا بأمراض أخرى ويقيّم الطبيب الحاجة لفحوص إضافية
+    tests_ar: سونار دوبلر، وفحوص إضافية حسب تقييم الطبيب
+    specialty_ar: طبيب باطنة
+
+# Second evidence channel: symptom listed on an official organization page
+# (table source_symptoms). It supports path C only when ALL hold:
+official_source_channel:
+  min_duration_days: 21
+  specific_requires: [unexplained, persistent, one_of: [worsening, severity_moderate_plus, recurrent]]
+  nonspecific_requires: [unexplained, persistent, at_least_2_concepts_same_cancer]
+  rationale_ar: >-
+    نعتبر العرض مرتبطًا بنوع سرطان محدد عندما تدرجه جهة صحية رسمية ضمن أعراضه،
+    ويستمر 3 أسابيع أو أكثر دون سبب معروف ومعه علامة إضافية (تزايد، شدة متوسطة أو أكثر، تكرار).
+    الأعراض العامة (تعب، نقص وزن...) لا تكفي وحدها؛ يلزم عرضان مرتبطان بنفس النوع.
+  source_name: NHS — the 3-week rule for persistent symptoms (cough, bowel changes)
+  source_url: https://www.nhs.uk/symptoms/bleeding-from-the-bottom-rectal-bleeding/
+
+# Case reports (tables cases / case_symptoms) are shown as research CONTEXT only.
+# They never move a user into path C on their own: published case reports are
+# biased toward rare presentations (see readme row 'known limits' in the original DB).
+case_report_channel:
+  role: context_only

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"Amiri";font-weight:400;src:url(data:font/woff2;base64,{{AMIRI400}}) format("woff2")}
+@font-face{font-family:"Amiri";font-weight:700;src:url(data:font/woff2;base64,{{AMIRI700}}) format("woff2")}
+@font-face{font-family:"Alexandria";font-weight:300;src:url(data:font/woff2;base64,{{ALEX300}}) format("woff2")}
+@font-face{font-family:"Alexandria";font-weight:400;src:url(data:font/woff2;base64,{{ALEX400}}) format("woff2")}
+@font-face{font-family:"Alexandria";font-weight:600;src:url(data:font/woff2;base64,{{ALEX600}}) format("woff2")}
+@page{size:A4;margin:20mm 18mm 20mm}@page :first{margin:0}
+:root{--ink:#0c2329;--gold:#c6a26a;--gold2:#e3cfa6;--coral:#e2725b;--ivory:#f5efe4;--paper:#fbf8f2;--muted:#5d6f72;--line:#e6dfd2}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:"Alexandria",sans-serif;font-weight:300;color:#14262b;font-size:10.2pt;line-height:1.85;margin:0}
+h1{font-family:"Amiri",serif;font-size:34pt;margin:0 0 6mm;line-height:1.25;font-weight:700}
+h2{font-family:"Amiri",serif;font-size:21pt;color:var(--ink);margin:0 0 4mm;font-weight:700;break-after:avoid;display:flex;align-items:baseline;gap:4mm}
+h2 .n{font-size:15pt;color:var(--gold)}
+h2:after{content:"";flex:1;height:1px;background:var(--line);margin-inline-start:2mm}
+h3{font-family:"Amiri",serif;font-size:14pt;margin:4mm 0 1.5mm;color:var(--ink);break-after:avoid}
+p{margin:0 0 2.5mm}strong,b{font-weight:600;color:var(--ink)}
+section{margin-bottom:9mm}
+.pb{break-before:page}
+.cover{height:297mm;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;
+  background:radial-gradient(140mm 110mm at 20% 35%,#1b4c54 0%,transparent 70%),#0c2329;color:var(--ivory);padding:26mm 24mm 22mm}
+.cover svg.cells{position:absolute;inset-inline-start:-30mm;top:40mm;width:150mm;height:150mm}
+.cover .kick{font-size:10pt;color:var(--gold2);display:flex;gap:3mm;align-items:center}
+.cover .kick:before{content:"";width:12mm;height:1px;background:var(--gold)}
+.cover h1{color:var(--ivory);margin-top:6mm;position:relative;font-size:40pt}
+.cover h1 em{font-style:normal;color:var(--coral)}
+.cover p{color:rgba(245,239,228,.75);font-size:12pt;max-width:120mm;position:relative}
+.cover .meta{font-size:9pt;color:rgba(245,239,228,.6);border-top:1px solid rgba(198,162,106,.35);padding-top:5mm;display:flex;justify-content:space-between;position:relative}
+.logo{display:flex;gap:3mm;align-items:center;font-weight:600;font-size:13pt;letter-spacing:.02em;position:relative}
+.logo svg{width:11mm;height:11mm}
+.box{border:1px solid var(--line);border-radius:5mm;padding:5mm 6mm;background:#fffdf9;break-inside:avoid}
+.box.dark{background:var(--ink);color:var(--ivory);border-color:var(--ink)}.box.dark h3{color:var(--ivory)}.box.dark p{color:rgba(245,239,228,.75)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm}
+.path{border-radius:4mm;padding:3.5mm 4mm;font-size:9.2pt;break-inside:avoid;background:#fffdf9;border:1px solid var(--line);border-top:3px solid}
+.path b{display:block;font-family:"Amiri",serif;font-size:13pt;color:var(--ink)}
+.d{border-top-color:#c94f3b}.c{border-top-color:#e0a458}.b{border-top-color:#7c9cc4}.a{border-top-color:#7fa99b}
+.bar{height:3mm;border-radius:99px;background:linear-gradient(270deg,#c94f3b,#e2725b 22%,#e0a458 48%,#7c9cc4 72%,#7fa99b);margin:2mm 0 4mm}
+table{width:100%;border-collapse:collapse;font-size:9.3pt}
+th,td{border-bottom:1px solid var(--line);padding:2.4mm 3mm;text-align:start;vertical-align:top}
+th{color:var(--ink);font-weight:400;background:#f5efe4}
+thead th{font-weight:600}
+tr{break-inside:avoid}
+ol,ul{margin:0 0 2.5mm;padding-inline-start:6mm}li{margin-bottom:1.2mm}
+.stat{border-inline-end:1px solid var(--line);padding:2mm 4mm}
+.stat strong{display:block;font-family:"Amiri",serif;font-size:26pt;color:var(--ink);line-height:1.15;font-weight:700}.stat span{font-size:8.5pt;color:var(--muted)}
+.note{font-size:8.8pt;color:var(--muted)}
+.warn{background:var(--ivory);border:1px solid rgba(198,162,106,.5);border-radius:5mm;padding:5mm 6mm;break-inside:avoid}
+.warn li::marker{color:var(--coral)}
+.pull{font-family:"Amiri",serif;font-size:15pt;line-height:1.7;color:var(--ink);border-inline-start:2px solid var(--coral);padding-inline-start:5mm;margin:4mm 0}
+.shots{display:grid;grid-template-columns:1.55fr 1fr;gap:6mm;align-items:start}
+.shots img{width:100%;border-radius:3mm;display:block;box-shadow:0 0 0 1px var(--line)}
+figure{margin:0 0 4mm}figcaption{font-size:8.5pt;color:var(--muted);margin-top:1.5mm}
+.toc{columns:2;column-gap:10mm;list-style:none;padding:0;counter-reset:t}
+.toc li{counter-increment:t;display:flex;gap:3mm;padding:1.4mm 0;border-bottom:1px dotted var(--line);break-inside:avoid}
+.toc li:before{content:counter(t,arabic-indic);font-family:"Amiri",serif;color:var(--gold);min-width:6mm}
+</style></head><body>
+
+<div class="cover">
+  <svg class="cells" viewBox="0 0 500 500" aria-hidden="true">
+    <defs><radialGradient id="cg" cx="40%" cy="35%"><stop offset="0" stop-color="#2b6069" stop-opacity=".55"/><stop offset="1" stop-color="#2b6069" stop-opacity="0"/></radialGradient>
+    <radialGradient id="cc" cx="40%" cy="35%"><stop offset="0" stop-color="#f4c3b6"/><stop offset=".55" stop-color="#e2725b"/><stop offset="1" stop-color="#b8513e"/></radialGradient></defs>
+    <g stroke="#c6a26a" stroke-opacity=".4" fill="url(#cg)"><circle cx="150" cy="150" r="78"/><circle cx="372" cy="108" r="52"/><circle cx="96" cy="350" r="60"/><circle cx="250" cy="420" r="46"/><circle cx="420" cy="330" r="70"/></g>
+    <g fill="none" stroke="#f5efe4" stroke-opacity=".4"><circle cx="160" cy="142" r="24"/><circle cx="380" cy="104" r="15"/><circle cx="104" cy="344" r="18"/><circle cx="428" cy="322" r="21"/></g>
+    <circle cx="296" cy="262" r="58" fill="#e2725b"/><circle cx="280" cy="244" r="22" fill="#f4c3b6" fill-opacity=".45"/><circle cx="306" cy="252" r="18" fill="#0c2329" fill-opacity=".35"/>
+    <circle cx="296" cy="262" r="92" fill="none" stroke="#c6a26a" stroke-dasharray="2 7" stroke-opacity=".7"/>
+  </svg>
+  <div class="logo"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18.5" fill="none" stroke="#c6a26a"/><circle cx="20" cy="20" r="11" fill="none" stroke="#f5efe4" stroke-width="1.4"/><circle cx="23.5" cy="17" r="4" fill="#e2725b"/></svg>SafeSide</div>
+  <div style="position:relative;margin-top:70mm">
+    <span class="kick">وثيقة تعريفية بالمشروع</span>
+    <h1>الخطوة الصحيحة،<br>في <em>الوقت الصحيح.</em></h1>
+    <p>منصة عربية للتقييم الصحي المبدئي والتوعية والوقاية من السرطان — تفهم أعراضك، وتعرف خطوتك الطبية التالية، ومع كل معلومة مصدرها.</p>
+  </div>
+  <div class="meta"><span>ديسمبر 2026 — مصر</span><span>أداة توعية وتوجيه مبدئي، وليست تشخيصًا ولا بديلًا عن الطبيب</span></div>
+</div>
+
+<section class="pb">
+  <h2>المحتويات</h2>
+  <ol class="toc">
+    <li>ملخص المشروع</li><li>المشكلة والفكرة</li><li>النظامان الأساسيان</li><li>رحلة المستخدم في التقييم</li>
+    <li>كيف يتخذ المحرك قراره</li><li>محرك الأدلة الطبية والمراجعة</li><li>مكتبة التوعية والوقاية</li>
+    <li>المساعد الذكي</li><li>لوحة الطبيب ولوحة الإدارة</li><li>الخصوصية وحماية البيانات</li>
+    <li>البنية التقنية والبيانات والاختبارات</li><li>حالة المشروع والخطوات التالية</li><li>لقطات من المنصة</li>
+  </ol>
+  <h2 style="margin-top:8mm"><span class="n">٠١</span>ملخص المشروع</h2>
+  <p>SafeSide تطبيق ويب عربي يساعد المستخدم على فهم أعراضه وتحديد ما إذا كان يحتاج تقييمًا طبيًا، وما إذا كانت هناك أدلة طبية منشورة تستدعي التحقق من احتمال ارتباط أعراضه بنوع معين من السرطان، مع مكتبة متكاملة للتوعية والوقاية.</p>
+  <p>تعتمد المنصة على قاعدة بيانات واحدة تجمع أعراضًا وعوامل خطورة من جهات صحية رسمية، وآلاف تقارير الحالات المنشورة، وقواعد سريرية من إرشادات دولية. كل معلومة مرتبطة بمصدرها، ولا يُستخدم أي ارتباط بالسرطان قبل أن يعتمده طبيب مراجع.</p>
+  <div class="g4" style="margin-top:5mm;gap:0;border-inline-start:1px solid var(--line)">
+    <div class="stat"><strong>19</strong><span>نوع سرطان</span></div>
+    <div class="stat"><strong>6,713</strong><span>تقرير حالة منشور</span></div>
+    <div class="stat"><strong>215</strong><span>عرضًا وعامل خطورة من جهات رسمية</span></div>
+    <div class="stat"><strong>57</strong><span>قاعدة سريرية وعلامة إنذار</span></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">٠٢</span>المشكلة والفكرة</h2>
+  <p class="pull">«هدفنا مساعدتك على فهم الأعراض ومعرفة الخطوة الطبية المناسبة، بالإضافة إلى تزويدك بمعلومات حقيقية تساعدك على الوقاية.»</p>
+  <p>كثير من الناس يتجاهلون عرضًا مستمرًا لأسابيع، أو يقرؤون على الإنترنت فيُصابون بالذعر من عرض بسيط. في الحالتين يتأخر القرار الصحيح: هل أذهب للطبيب؟ ومتى؟ ولأي تخصص؟</p>
+  <p>الاكتشاف المبكر للسرطان يرفع فرص الشفاء كثيرًا، لكن أعراضه الأولى غالبًا عامة وتشبه أعراض أمراض أبسط. فكرة SafeSide أن تنقل للناس ما تقوله الأدلة الطبية بهدوء: دون تهويل يخيفهم، ودون تهوين يؤخرهم.</p>
+</section>
+
+<section>
+  <h2><span class="n">٠٣</span>النظامان الأساسيان</h2>
+  <div class="g2">
+    <div class="box dark"><h3 style="margin-top:0">اكتشف نفسك — التقييم الذكي</h3><p>أسئلة طبية مترابطة عن الأعراض والعمر والتشريح والتاريخ المرضي والعائلي والعادات، تتغير مع كل إجابة، وتنتهي بنتيجة مفصلة لكل عرض.</p></div>
+    <div class="box"><h3 style="margin-top:0">اعرف واحمِ نفسك — التوعية والوقاية</h3><p>مكتبة لـ 19 نوع سرطان بقالب موحد، متاحة للجميع، مبنية من نفس الأدلة التي يستخدمها التقييم.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">٠٤</span>رحلة المستخدم في التقييم</h2>
+  <ol>
+    <li><strong>الدخول:</strong> البريد الإلكتروني والعمر والجنس فقط، لمن هم أكبر من 12 عامًا، مع شرح واضح لكيفية التعامل مع البيانات.</li>
+    <li><strong>التشريح:</strong> سؤال عن الأعضاء الموجودة فعلًا (الرحم، المبايض، البروستاتا...) قابل للتعديل، حتى لا يُستبعد مرض قد يخص المستخدم. سؤال الثدي يُطرح على الجميع لأن سرطان الثدي قد يصيب الرجال.</li>
+    <li><strong>الأعراض:</strong> اختيار من قائمة مقسمة حسب منطقة الجسم، أو كتابة العرض بالكلمات.</li>
+    <li><strong>تفاصيل كل عرض:</strong> المدة، التأثير على الحيوية، التكرار، التزايد أو التحسن، وجود سبب معروف، وحدوثه سابقًا، وأسئلة خاصة بكل عرض (مثل حجم الكتلة وتغيرها).</li>
+    <li><strong>التنبيه الفوري:</strong> عند ظهور علامة خطر يظهر تنبيه يسمّي العرض ويوجه للطوارئ (123) قبل السؤال التالي، ثم يمكن إكمال التقييم.</li>
+    <li><strong>الأعراض المرتبطة:</strong> يسأل المحرك عن أعراض أخرى ترتبط في الأدلة بما ذكره المستخدم، ثم عن العادات وعوامل الخطورة الخاصة بالأنواع التي تشير إليها الأعراض.</li>
+    <li><strong>التاريخ المرضي والعائلي.</strong> الحد الأدنى 15 خطوة في الحالات غير العاجلة، ويزيد حسب الإجابات.</li>
+    <li><strong>النتيجة ثم سؤال الحفظ:</strong> «هل ترغب في حفظ بياناتك ونتيجة التقييم للرجوع إليها لاحقًا؟»</li>
+  </ol>
+  <h3>محتوى النتيجة</h3>
+  <table><tbody>
+    <tr><th>1</th><td>الأعراض التي ذكرها المستخدم، مقسمة إلى: رعاية عاجلة / ارتباط يستدعي التحقق / يحتاج تقييمًا / تنظيم العادات</td></tr>
+    <tr><th>2</th><td>ملخص التاريخ الطبي والعائلي ذي الصلة</td></tr>
+    <tr><th>3</th><td>مستوى الاهتمام المطلوب ومتى يتحرك (فوري، خلال 24–48 ساعة، خلال أيام، خلال أسابيع، متابعة ذاتية)</td></tr>
+    <tr><th>4–6</th><td>هل توجد أدلة تربط الأعراض بنوع سرطان، وما الأنواع، ولماذا أُدرج كل نوع مع المصدر</td></tr>
+    <tr><th>7</th><td>أسباب أخرى محتملة لكل عرض</td></tr>
+    <tr><th>8–9</th><td>الفحوص التي قد يفكر فيها الطبيب، والتخصص المناسب</td></tr>
+    <tr><th>10</th><td>أماكن الحصول على التقييم في مصر</td></tr>
+  </tbody></table>
+  <p class="note" style="margin-top:2mm">لا تعرض النتيجة نسبة احتمال، ولا كلمتي «مصاب» أو «سليم»، وتوضح دائمًا أنها ليست تشخيصًا.</p>
+</section>
+
+<section>
+  <h2><span class="n">٠٥</span>كيف يتخذ المحرك قراره</h2>
+  <div class="bar"></div>
+  <div class="g4">
+    <div class="path d"><b>رعاية عاجلة</b>علامات إنذار من إرشادات NHS، مثل القيء الدموي مع الدوخة أو ألم الصدر المفاجئ.</div>
+    <div class="path c"><b>ارتباط يستدعي التحقق</b>قاعدة سريرية معتمدة، أو عرض مدرج لدى جهة رسمية مستمر 3 أسابيع فأكثر بلا سبب معروف.</div>
+    <div class="path b"><b>يحتاج تقييمًا</b>عرض مستمر أو شديد أو محدد يستحق الكشف، بلا ارتباط كافٍ بنوع معين.</div>
+    <div class="path a"><b>متابعة ذاتية</b>لا علامات إنذار حاليًا، مع نصائح ومتى يراجع الطبيب — دون ضمان.</div>
+  </div>
+  <h3>مصادر القرار مرتبة حسب القوة</h3>
+  <table><thead><tr><th>المصدر</th><th>دوره في القرار</th></tr></thead><tbody>
+    <tr><td>إرشادات NICE NG12 (Suspected cancer: recognition and referral)</td><td>42 قاعدة تجمع العرض والعمر والمدة والعوامل المصاحبة، مثل: صعوبة البلع، أو كتلة الثدي بعد سن 30، أو الدم المرئي في البول بعد سن 45</td></tr>
+    <tr><td>صفحات جهات صحية رسمية (منظمة الصحة العالمية، وزارة الصحة السعودية، gesund.bund.de، Mayo Clinic...)</td><td>عرض مدرج ضمن أعراض نوع معين يدعم الاشتباه فقط إذا استمر 3 أسابيع فأكثر بلا سبب معروف ومعه علامة إضافية؛ والأعراض العامة تحتاج عرضين لنفس النوع</td></tr>
+    <tr><td>6,713 تقرير حالة من PubMed Central</td><td>سياق بحثي يُعرض للمستخدم فقط، ولا يرفعه وحده إلى خانة الاشتباه، لأن التقارير المنشورة تميل لوصف الحالات النادرة</td></tr>
+  </tbody></table>
+  <p class="note" style="margin-top:2mm">لمن هم دون 18 عامًا تُستخدم قواعد خاصة بالأطفال والشباب، وتنصح النتيجة بمراجعة طبيب أطفال مع ولي الأمر.</p>
+
+  <h2 style="margin-top:6mm"><span class="n">٠٦</span>محرك الأدلة الطبية والمراجعة</h2>
+  <p>كل معلومة طبية سجل يتضمن: النص الطبي، نوع السرطان المرتبط، نوع الدليل، اسم المصدر ورابطه، تاريخ النشر، مستوى موثوقية المصدر، حالة المراجعة، اسم المراجع الطبي، وتاريخ الاعتماد.</p>
+  <ul>
+    <li>حالات المراجعة: قيد المراجعة (Pending)، تمت المراجعة (Reviewed)، معتمد (Verified)، مرفوض (Rejected).</li>
+    <li>أي ارتباط بالسرطان لا يُستخدم في التقييم إلا بحالة «معتمد»، وتعديل أي معلومة معتمدة يعيدها إلى المراجعة.</li>
+    <li>تنبيهات الطوارئ تعمل دائمًا، لأنها تدفع المستخدم نحو الرعاية لا بعيدًا عنها.</li>
+    <li>قاعدة الأدلة قابلة للتوسع بإضافة أنواع سرطان وأعراض وأبحاث جديدة من لوحتي الطبيب والإدارة.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="n">٠٧</span>مكتبة التوعية والوقاية</h2>
+  <p>كل نوع من الأنواع الـ 19 يظهر بنفس التصميم ونفس ترتيب الأقسام، والمكتبة متاحة للجنسين حتى لو كانت بعض المعلومات تخص فئة تشريحية معينة.</p>
+  <table><thead><tr><th>#</th><th>القسم</th><th>المحتوى</th></tr></thead><tbody>
+    <tr><td>1</td><td>ما هو هذا السرطان؟</td><td>شرح مبسط، والفرق بين الحميد والخبيث، وبين السرطانات الصلبة وسرطانات الدم</td></tr>
+    <tr><td>2</td><td>كيف يحدث؟</td><td>تغير الخلايا ونموها وانتشارها في المراحل المتقدمة</td></tr>
+    <tr><td>3</td><td>الأعراض المميزة</td><td>مرتبة من الأقوى دليلًا إلى الأقل، ولكل عرض: وصفه، شيوعه، أسبابه الأخرى، ومتى يحتاج تقييمًا</td></tr>
+    <tr><td>4</td><td>عوامل الخطورة</td><td>وراثية، نمط الحياة، بيئية، حالات مرضية، عوامل لا يمكن التحكم فيها — كارتباطات وليست أسبابًا مؤكدة</td></tr>
+    <tr><td>5</td><td>الوقاية</td><td>إجراء وقائي مقابل كل عامل خطورة</td></tr>
+    <tr><td>6</td><td>الوقاية حسب العمر</td><td>18–27، 28–41، 42 فأكثر — للتوعية وليست حدودًا طبية ثابتة</td></tr>
+    <tr><td>7</td><td>الفحص المبكر</td><td>هل يوجد، لمن، متى يبدأ، كيف يتم، ماذا تعني النتائج، ومتى تحتاج فحصًا تشخيصيًا — مع التوضيح حيث لا يوجد فحص معتمد</td></tr>
+    <tr><td>8</td><td>الحالات المتقدمة</td><td>شرح علمي هادئ للمضاعفات المحتملة</td></tr>
+    <tr><td>9</td><td>المصادر الطبية</td><td>روابط كل المراجع المستخدمة في الصفحة</td></tr>
+  </tbody></table>
+
+  <h2 style="margin-top:6mm"><span class="n">٠٨</span>المساعد الذكي</h2>
+  <p>مساعد عربي يشرح الأسئلة والمصطلحات ونتيجة التقييم، ويقدم معلومات من المكتبة، ويوجه المستخدم إلى الخطوة التالية. يعمل مع نماذج ذكاء اصطناعي مفتوحة المصدر (مثل Qwen) على خادم المنصة نفسه.</p>
+  <ul>
+    <li>يعتمد أولًا على المعلومات المعتمدة في قاعدة البيانات، ويبحث على الويب في مواقع طبية موثوقة فقط (منظمة الصحة العالمية، المعهد القومي الأمريكي للسرطان، NHS، NICE...).</li>
+    <li>يذكر المصدر بعد كل معلومة، وتُحذف أي إشارة لمصدر غير موجود.</li>
+    <li>عند ذكر أعراض طارئة يوجه للإسعاف فورًا دون انتظار النموذج، ويمنع صياغات التشخيص.</li>
+    <li>يحلل الأعراض التي كتبها المستخدم ولا توجد في قاعدة البيانات، وتبقى نتائجه من الويب «قيد المراجعة» حتى يعتمدها طبيب.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="n">٠٩</span>لوحة الطبيب ولوحة الإدارة</h2>
+  <div class="g2">
+    <div class="box"><h3 style="margin-top:0">لوحة الطبيب</h3><ul>
+      <li>مراجعة الأدلة واعتمادها أو رفضها (فرديًا أو جماعيًا)</li><li>اعتماد نصوص الأعراض ومراجعة علاقات الأعراض بالسرطانات</li>
+      <li>إضافة ملاحظات طبية ومراجع وأبحاث جديدة</li><li>متابعة الحالات التي وافق أصحابها على مشاركتها</li><li>مراجعة نتائج المساعد الذكي</li></ul></div>
+    <div class="box"><h3 style="margin-top:0">لوحة الإدارة</h3><ul>
+      <li>إدارة المستخدمين والأطباء والصلاحيات</li><li>إدارة أنواع السرطان والأعراض والأبحاث والمراجع</li>
+      <li>متابعة الأدلة المعلقة وأماكن الرعاية</li><li>إحصائيات استخدام المنصة</li><li>سجل تدقيق لكل تعديل واطلاع</li></ul></div>
+  </div>
+
+  </section><section class="pb"><h2><span class="n">١٠</span>الخصوصية وحماية البيانات</h2>
+  <table><tbody>
+    <tr><th>داخل الجلسة (الافتراضي)</th><td>الإجابات تُستخدم لإجراء التقييم وتُحذف تلقائيًا بعد ساعتين، أو فورًا عند رفض الحفظ</td></tr>
+    <tr><th>الحفظ بعد الموافقة</th><td>لا يُحفظ شيء إلا بموافقة صريحة في نهاية التقييم؛ كتابة البريد في صفحة الدخول ليست موافقة</td></tr>
+    <tr><th>الحساب الدائم</th><td>عرض السجل، تنزيل نسخة من البيانات، حذف أي تقييم أو الحساب كاملًا</td></tr>
+    <tr><th>المشاركة مع الأطباء</th><td>اختيارية، قابلة للإلغاء، وكل اطلاع مسجل</td></tr>
+    <tr><th>من هم دون 18 عامًا</th><td>موافقة ولي الأمر، وفق قانون حماية البيانات الشخصية المصري 151 لسنة 2020</td></tr>
+  </tbody></table>
+</section>
+
+<section>
+  <h2><span class="n">١١</span>البنية التقنية والبيانات والاختبارات</h2>
+  <table><tbody>
+    <tr><th>قاعدة البيانات</th><td>PostgreSQL — مع الحفاظ على الجداول والعلاقات الأصلية واستيراد كل السجلات دون فقد (تحقق آلي بعدد الصفوف وبصمة المحتوى)</td></tr>
+    <tr><th>الخادم</th><td>FastAPI (Python) بواجهات API منظمة، نظام صلاحيات (مستخدم، طبيب، مدير)، وجلسات آمنة</td></tr>
+    <tr><th>الواجهة</th><td>Next.js + TypeScript، عربية بالكامل (RTL) ومتجاوبة مع الهاتف والكمبيوتر</td></tr>
+    <tr><th>الذكاء الاصطناعي</th><td>نماذج مفتوحة المصدر عبر واجهة متوافقة مع OpenAI، مع بحث مقيد بمواقع طبية موثوقة</td></tr>
+    <tr><th>التشغيل</th><td>Docker Compose، وفحوص صحة تلقائية، وإعادة تشغيل عند الأعطال</td></tr>
+  </tbody></table>
+  <h3>الاختبارات</h3>
+  <p>51 اختبارًا آليًا ناجحًا تغطي: الدخول، عدم حفظ البيانات دون موافقة، الأسئلة المتفرعة، اختلاف المسارات، الربط بين الأعراض والأدلة، عدم ظهور البيانات غير المعتمدة، النتائج، المكتبة، لوحتي الطبيب والإدارة، وسلوك المساعد الذكي. وتمت تجربة المنصة في متصفح حقيقي على الهاتف والكمبيوتر.</p>
+
+  <h2 style="margin-top:6mm"><span class="n">١٢</span>حالة المشروع والخطوات التالية</h2>
+  <div class="warn">
+    <p><strong>المنصة مكتملة برمجيًا ومختبرة. قبل الإطلاق للجمهور تحتاج إلى:</strong></p>
+    <ol>
+      <li><strong>مراجعة طبية:</strong> اعتماد طبيب مرخص للقواعد السريرية وعلامات الإنذار والأدلة ونصوص المكتبة. حتى ذلك الحين تُعلَّم كل معلومة بأنها «لم تُعتمد بعد»، ولا يسمي التقييم نوع سرطان.</li>
+      <li><strong>الذكاء الاصطناعي:</strong> تشغيل النموذج على خادم وقياس دقته وسرعته على أسئلة اختبار، وتفعيل البحث في المصادر الموثوقة.</li>
+      <li><strong>الجانب القانوني:</strong> ترخيص مركز حماية البيانات الشخصية لمعالجة بيانات صحية، وتعيين مسؤول لحماية البيانات.</li>
+      <li><strong>التوسع:</strong> زيادة دليل أماكن الرعاية في المحافظات، وإضافة أنواع مثل سرطانات الفم والحنجرة والمخ.</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">١٣</span>لقطات من المنصة</h2>
+  <div class="shots">
+    <div>
+      <figure><img src="data:image/jpeg;base64,{{IMG_result}}" style="max-height:58mm;object-fit:cover;object-position:top"><figcaption>صفحة النتيجة: مستوى الاهتمام، الأعراض مصنفة، وسبب إدراج كل نوع مع المصدر</figcaption></figure>
+      <figure><img src="data:image/jpeg;base64,{{IMG_library}}" style="max-height:52mm;object-fit:cover;object-position:top"><figcaption>مكتبة التوعية: قالب موحد والأعراض مرتبة حسب قوة الدليل</figcaption></figure>
+    </div>
+    <figure><img src="data:image/jpeg;base64,{{IMG_mresult}}" style="max-height:120mm;object-fit:cover;object-position:top"><figcaption>النتيجة على الهاتف</figcaption></figure>
+  </div>
+</section>
+</body></html>

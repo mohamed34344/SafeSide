@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SafeSide — الخطوة الصحيحة، في الوقت الصحيح</title>
+<meta name="description" content="SafeSide منصة عربية للتقييم الصحي المبدئي والتوعية والوقاية من السرطان، مبنية على إرشادات طبية منشورة ومراجعة الأطباء.">
+<meta name="theme-color" content="#0c2329">
+<style>
+@font-face{font-family:"Amiri";font-weight:400;src:url(data:font/woff2;base64,{{AMIRI400}}) format("woff2")}
+@font-face{font-family:"Amiri";font-weight:700;src:url(data:font/woff2;base64,{{AMIRI700}}) format("woff2")}
+@font-face{font-family:"Alexandria";font-weight:300;src:url(data:font/woff2;base64,{{ALEX300}}) format("woff2")}
+@font-face{font-family:"Alexandria";font-weight:400;src:url(data:font/woff2;base64,{{ALEX400}}) format("woff2")}
+@font-face{font-family:"Alexandria";font-weight:600;src:url(data:font/woff2;base64,{{ALEX600}}) format("woff2")}
+:root{
+  --ink:#0c2329;--ink2:#133a42;--ink3:#1d4d55;--ivory:#f5efe4;--paper:#fbf8f2;--white:#fffdf9;
+  --gold:#c6a26a;--gold2:#e3cfa6;--coral:#e2725b;--coral2:#f4c3b6;--sage:#7fa99b;--mist:#dbe7e2;
+  --text:#14262b;--muted:#5d6f72;--line:rgba(12,35,41,.12);
+  --display:"Amiri",serif;--body:"Alexandria","Segoe UI",Tahoma,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--body);font-weight:300;color:var(--text);background:var(--paper);font-size:17px;line-height:1.9;-webkit-font-smoothing:antialiased}
+a{color:inherit}h1,h2,h3{margin:0;font-weight:700}p{margin:0 0 .9em}
+.wrap{width:min(1180px,100% - 48px);margin-inline:auto}
+.grain:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---------- nav ---------- */
+nav.top{position:fixed;inset-inline:0;top:0;z-index:30;transition:background .4s var(--ease),border-color .4s}
+nav.top .wrap{display:flex;align-items:center;gap:28px;height:76px}
+nav.top.solid{background:rgba(12,35,41,.86);backdrop-filter:blur(14px);border-bottom:1px solid rgba(198,162,106,.18)}
+.brand{display:flex;align-items:center;gap:12px;color:var(--ivory);text-decoration:none}
+.brand svg{width:34px;height:34px}
+.brand b{font-family:var(--body);font-weight:600;letter-spacing:.02em;font-size:1.08rem;direction:ltr}
+.brand small{display:block;font-size:.68rem;color:var(--gold2);font-weight:300;margin-top:-2px}
+nav.top .links{display:flex;gap:26px;margin-inline-start:auto;font-size:.88rem}
+nav.top .links a{color:rgba(245,239,228,.72);text-decoration:none;position:relative}
+nav.top .links a:after{content:"";position:absolute;inset-inline:0;bottom:-6px;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .35s var(--ease)}
+nav.top .links a:hover{color:var(--ivory)}nav.top .links a:hover:after{transform:scaleX(1)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font:inherit;font-weight:400;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:transform .3s var(--ease),background .3s,color .3s,border-color .3s}
+.btn:hover{transform:translateY(-2px)}
+.btn .arr{display:inline-block;transition:transform .3s var(--ease)}.btn:hover .arr{transform:translateX(-4px)}
+.btn-coral{background:var(--coral);color:#fff;box-shadow:0 10px 30px -10px rgba(226,114,91,.7)}
+.btn-line{border-color:rgba(245,239,228,.35);color:var(--ivory)}.btn-line:hover{border-color:var(--gold);color:var(--gold2)}
+.btn-ink{background:var(--ink);color:var(--ivory)}
+.btn-sm{min-height:42px;padding:0 20px;font-size:.88rem}
+
+/* ---------- hero ---------- */
+header.hero{position:relative;overflow:hidden;background:radial-gradient(900px 600px at 15% 30%,#1b4c54 0%,transparent 60%),radial-gradient(700px 500px at 90% 110%,#2a3f3a 0%,transparent 60%),var(--ink);color:var(--ivory);min-height:100vh;display:flex;align-items:center;padding:120px 0 80px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;position:relative;z-index:2}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:.82rem;color:var(--gold2);letter-spacing:.04em}
+.kicker:before{content:"";width:34px;height:1px;background:var(--gold)}
+header.hero h1{font-family:var(--display);font-size:clamp(2.7rem,6vw,5.2rem);line-height:1.18;margin:22px 0 26px;font-weight:700}
+header.hero h1 em{font-style:normal;color:var(--coral);position:relative;white-space:nowrap}
+header.hero h1 em:after{content:"";position:absolute;inset-inline:2%;bottom:.08em;height:.07em;background:linear-gradient(90deg,transparent,var(--coral),transparent);opacity:.7}
+.lead{font-size:1.12rem;color:rgba(245,239,228,.78);max-width:54ch}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:36px}
+.promise{display:flex;gap:28px;flex-wrap:wrap;margin-top:44px;padding-top:24px;border-top:1px solid rgba(245,239,228,.12);font-size:.85rem;color:rgba(245,239,228,.62)}
+.promise span{display:flex;gap:8px;align-items:center}.promise i{width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.cells{position:relative;aspect-ratio:1/1;max-width:560px;margin-inline:auto;width:100%}
+.cells svg{width:100%;height:100%;overflow:visible}
+.cell{transform-box:fill-box;transform-origin:center;animation:breathe 7s var(--ease) infinite}
+.cell:nth-child(2n){animation-duration:9s;animation-delay:-2s}.cell:nth-child(3n){animation-duration:11s;animation-delay:-4s}
+@keyframes breathe{0%,100%{transform:scale(1) translate(0,0)}50%{transform:scale(1.045) translate(3px,-4px)}}
+.scan{transform-box:fill-box;transform-origin:center;animation:scan 3.6s ease-out infinite}
+.scan.s2{animation-delay:1.8s}
+@keyframes scan{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.3);opacity:0}}
+.tagline-chip{position:absolute;inset-inline-start:58%;top:27%;background:rgba(12,35,41,.78);backdrop-filter:blur(6px);border:1px solid rgba(226,114,91,.45);color:var(--ivory);border-radius:14px;padding:10px 14px;font-size:.78rem;line-height:1.6;box-shadow:0 18px 40px -18px rgba(0,0,0,.6)}
+.tagline-chip b{display:block;color:var(--coral2);font-weight:600}
+.scroll-hint{position:absolute;bottom:26px;inset-inline:0;text-align:center;font-size:.75rem;color:rgba(245,239,228,.45);z-index:2}
+.scroll-hint:after{content:"";display:block;width:1px;height:34px;margin:8px auto 0;background:linear-gradient(var(--gold),transparent);animation:drip 2.2s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---------- sections ---------- */
+section{padding:120px 0;position:relative}
+.label{display:flex;align-items:baseline;gap:14px;margin-bottom:22px;color:var(--muted);font-size:.85rem;letter-spacing:.03em}
+.label .n{font-family:var(--display);font-size:1.6rem;color:var(--gold);line-height:1}
+.label:after{content:"";flex:1;height:1px;background:var(--line);max-width:140px}
+h2.t{font-family:var(--display);font-size:clamp(2rem,4vw,3.3rem);line-height:1.25;max-width:20ch}
+.sub{color:var(--muted);font-size:1.05rem;max-width:62ch;margin-top:18px}
+
+.idea{display:grid;grid-template-columns:1fr 1.1fr;gap:70px;align-items:start;margin-top:56px}
+.pull{font-family:var(--display);font-size:clamp(1.6rem,2.8vw,2.3rem);line-height:1.65;color:var(--ink);position:relative;padding-top:40px}
+.pull:before{content:"”";position:absolute;top:-30px;inset-inline-start:-6px;font-size:7rem;line-height:1;color:var(--coral2)}
+.pull small{display:block;font-family:var(--body);font-size:.85rem;color:var(--muted);margin-top:18px}
+.idea-text p{font-size:1.05rem}
+.idea-text strong{font-weight:600;color:var(--ink)}
+.dual{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-top:56px}
+.dual > div{background:var(--white);padding:30px}
+.dual .k{font-size:.8rem;color:var(--gold);letter-spacing:.04em}
+.dual h3{font-family:var(--display);font-size:1.55rem;margin:6px 0 10px;color:var(--ink)}
+.dual p{color:var(--muted);font-size:.95rem;margin:0}
+
+/* systems */
+.ink{background:var(--ink);color:var(--ivory);overflow:hidden}
+.ink .label{color:rgba(245,239,228,.55)}.ink .label:after{background:rgba(245,239,228,.14)}
+.ink .sub{color:rgba(245,239,228,.68)}
+.systems{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:56px}
+.sys{position:relative;border-radius:26px;padding:40px;background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid rgba(198,162,106,.22);overflow:hidden;transition:transform .5s var(--ease),border-color .5s}
+.sys:hover{transform:translateY(-6px);border-color:rgba(198,162,106,.5)}
+.sys .glyph{width:84px;height:84px;margin-bottom:26px}
+.sys .en{font-size:.78rem;letter-spacing:.08em;color:var(--gold2);direction:ltr;text-align:right;display:block}
+.sys h3{font-family:var(--display);font-size:2.1rem;margin:6px 0 14px}
+.sys p{color:rgba(245,239,228,.72);margin:0}
+.sys .ring{position:absolute;inset-inline-end:-80px;bottom:-80px;width:260px;height:260px;border-radius:50%;border:1px solid rgba(198,162,106,.16)}
+.sys .ring:before{content:"";position:absolute;inset:40px;border-radius:50%;border:1px solid rgba(198,162,106,.12)}
+
+/* journey */
+.journey{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;margin-top:20px}
+.sticky{position:sticky;top:120px;align-self:start}
+.tl{position:relative;padding-inline-start:46px}
+.tl:before{content:"";position:absolute;inset-inline-start:15px;top:10px;bottom:10px;width:1px;background:linear-gradient(var(--gold),var(--coral) 60%,var(--sage))}
+.st{position:relative;padding:4px 0 38px}
+.st .dot{position:absolute;inset-inline-start:-46px;top:6px;width:31px;height:31px;border-radius:50%;background:var(--paper);border:1px solid var(--gold);display:grid;place-items:center;font-family:var(--display);font-size:1rem;color:var(--ink)}
+.st.alert .dot{border-color:var(--coral);background:var(--coral);color:#fff;box-shadow:0 0 0 6px rgba(226,114,91,.15)}
+.st h3{font-family:var(--display);font-size:1.5rem;color:var(--ink);margin-bottom:6px}
+.st p{color:var(--muted);margin:0}
+
+/* triage spectrum */
+.spectrum{margin-top:56px}
+.bar{height:14px;border-radius:99px;background:linear-gradient(270deg,#c94f3b 0%,#e2725b 22%,#e0a458 48%,#7c9cc4 72%,#7fa99b 100%);position:relative;box-shadow:inset 0 1px 2px rgba(0,0,0,.15)}
+.bar i{position:absolute;top:50%;width:22px;height:22px;border-radius:50%;background:var(--white);border:3px solid var(--ink);transform:translate(50%,-50%)}
+.tiers{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:30px}
+.tier h3{font-family:var(--display);font-size:1.35rem;color:var(--ink);display:flex;align-items:center;gap:10px}
+.tier h3 span{width:10px;height:10px;border-radius:50%}
+.tier p{color:var(--muted);font-size:.93rem;margin:6px 0 0}
+
+/* features bento */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;margin-top:56px}
+.f{grid-column:span 2;background:var(--white);border:1px solid var(--line);border-radius:22px;padding:28px;position:relative;overflow:hidden;transition:transform .45s var(--ease),box-shadow .45s}
+.f:hover{transform:translateY(-4px);box-shadow:0 26px 50px -30px rgba(12,35,41,.35)}
+.f.wide{grid-column:span 3}.f.feat{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+.f .ico{width:44px;height:44px;margin-bottom:18px;color:var(--ink)}.f.feat .ico{color:var(--gold2)}
+.f h3{font-family:var(--display);font-size:1.38rem;margin-bottom:8px}
+.f p{color:var(--muted);font-size:.93rem;margin:0}.f.feat p{color:rgba(245,239,228,.7)}
+.f .tag{position:absolute;top:22px;inset-inline-end:22px;font-size:.72rem;color:var(--gold);border:1px solid var(--gold2);border-radius:99px;padding:2px 10px}
+
+/* screens */
+.screens{display:grid;grid-template-columns:1.5fr 1fr;gap:34px;align-items:center;margin-top:60px}
+.frame{border-radius:18px;background:#0a1d22;padding:10px;box-shadow:0 40px 80px -30px rgba(0,0,0,.7),0 0 0 1px rgba(198,162,106,.25)}
+.frame .bar3{display:flex;gap:6px;padding:4px 6px 10px}.frame .bar3 b{width:9px;height:9px;border-radius:50%;background:rgba(245,239,228,.2)}
+.frame img{display:block;width:100%;border-radius:10px}
+.phone{max-width:290px;margin-inline:auto;border-radius:40px;padding:12px;background:#0a1d22;box-shadow:0 40px 80px -30px rgba(0,0,0,.7),0 0 0 1px rgba(198,162,106,.3);transform:rotate(-3deg)}
+.phone .notch{width:90px;height:20px;border-radius:0 0 14px 14px;background:#0a1d22;margin:-12px auto 0;position:relative;z-index:2}
+.phone img{display:block;width:100%;border-radius:28px;margin-top:-20px;max-height:560px;object-fit:cover;object-position:top}
+.cap{font-size:.82rem;color:rgba(245,239,228,.55);margin-top:12px}
+.stack2{display:grid;gap:26px}
+
+/* principles */
+.princ{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line);margin-top:56px}
+.princ > div{padding:40px 0;border-bottom:1px solid var(--line)}
+.princ > div:nth-child(odd){padding-inline-end:48px;border-inline-end:1px solid var(--line)}
+.princ > div:nth-child(even){padding-inline-start:48px}
+.princ h3{font-family:var(--display);font-size:1.7rem;color:var(--ink);margin-bottom:16px}
+.princ ul{list-style:none;margin:0;padding:0}
+.princ li{position:relative;padding:8px 0;padding-inline-start:28px;color:var(--text)}
+.princ li:before{content:"";position:absolute;inset-inline-start:0;top:19px;width:14px;height:1px;background:var(--coral)}
+
+/* numbers */
+.nums{display:grid;grid-template-columns:repeat(4,1fr);margin-top:56px;border-inline-start:1px solid var(--line)}
+.num{padding:10px 26px;border-inline-end:1px solid var(--line)}
+.num strong{display:block;font-family:var(--display);font-size:clamp(2.6rem,5vw,4rem);color:var(--ink);line-height:1.1}
+.num span{color:var(--muted);font-size:.9rem}
+.note{font-size:.88rem;color:var(--muted);margin-top:26px;max-width:80ch}
+.stackchips{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.stackchips span{font-size:.82rem;border:1px solid var(--line);border-radius:99px;padding:6px 16px;background:var(--white);direction:ltr}
+
+/* status */
+.status{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;background:var(--ivory);border-radius:30px;padding:56px;border:1px solid rgba(198,162,106,.35)}
+.status ol{counter-reset:o;list-style:none;margin:0;padding:0}
+.status li{counter-increment:o;display:grid;grid-template-columns:44px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid rgba(12,35,41,.1)}
+.status li:last-child{border:0}
+.status li:before{content:counter(o,arabic-indic);font-family:var(--display);font-size:1.6rem;color:var(--coral);line-height:1.2}
+.status li b{font-weight:600;color:var(--ink)}
+
+/* final */
+.final{position:relative;overflow:hidden;background:var(--ink);color:var(--ivory);border-radius:34px;padding:90px 56px;text-align:center}
+.final h2{font-family:var(--display);font-size:clamp(2rem,4.4vw,3.6rem);line-height:1.3;max-width:18ch;margin:0 auto 18px}
+.final p{color:rgba(245,239,228,.72);max-width:52ch;margin:0 auto 34px}
+.final svg{position:absolute;inset:0;width:100%;height:100%;opacity:.5;pointer-events:none}
+.final .in{position:relative;z-index:1}
+footer{padding:48px 0 56px;color:var(--muted);font-size:.85rem}
+footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;border-top:1px solid var(--line);padding-top:26px}
+
+.file-note{display:none;font-size:.85rem;color:var(--gold2);margin-top:16px}
+html.is-file .needs-app{display:none!important}html.is-file .file-note{display:block}
+
+/* reveal */
+html.js .rv{opacity:0;transform:translateY(26px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+html.js .rv.in{opacity:1;transform:none}
+html.js .rv.d1{transition-delay:.12s}html.js .rv.d2{transition-delay:.24s}html.js .rv.d3{transition-delay:.36s}
+.hero .rv{animation:rise 1.2s var(--ease) both}.hero .rv.d1{animation-delay:.15s}.hero .rv.d2{animation-delay:.3s}.hero .rv.d3{animation-delay:.45s}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html.js .rv{opacity:1;transform:none}}
+
+@media (max-width:980px){
+  .hero-grid,.idea,.journey,.screens,.status,.systems{grid-template-columns:1fr}
+  .cells{max-width:420px;order:-1}.tagline-chip{inset-inline-start:52%}
+  .dual{grid-template-columns:1fr}.tiers{grid-template-columns:1fr 1fr}
+  .bento{grid-template-columns:1fr 1fr}.f,.f.wide{grid-column:span 1}
+  .nums{grid-template-columns:1fr 1fr}.num{padding:18px}
+  .princ{grid-template-columns:1fr}.princ > div:nth-child(n){padding-inline:0;border-inline-end:0}
+  .sticky{position:static}nav.top .links{display:none}.scroll-hint{display:none}
+}
+@media (max-width:600px){
+  body{font-size:16px}section{padding:84px 0}.wrap{width:calc(100% - 36px)}
+  header.hero{padding:100px 0 70px}.bento,.tiers{grid-template-columns:1fr}
+  .status{padding:30px}.final{padding:60px 24px}.sys{padding:28px}
+}
+</style>
+<script>
+document.documentElement.classList.add("js");
+if(location.protocol==="file:")document.documentElement.classList.add("is-file");
+</script>
+</head>
+<body>
+
+<nav class="top" id="nav"><div class="wrap">
+  <a class="brand" href="#top" aria-label="SafeSide">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="#c6a26a" stroke-width="1"/><circle cx="20" cy="20" r="11" fill="none" stroke="#f5efe4" stroke-width="1.4"/><circle cx="23.5" cy="17" r="4" fill="#e2725b"/></svg>
+    <span><b>SafeSide</b><small>التقييم المبدئي والتوعية</small></span>
+  </a>
+  <div class="links"><a href="#idea">الفكرة</a><a href="#systems">النظامان</a><a href="#journey">رحلة التقييم</a><a href="#features">المميزات</a><a href="#trust">الأمان</a><a href="#status">حالة المشروع</a></div>
+  <a class="btn btn-coral btn-sm needs-app" href="/start">ابدأ التقييم</a>
+</div></nav>
+
+<header class="hero grain" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="kicker rv">منصة عربية للتقييم الصحي المبدئي والوقاية من السرطان</span>
+      <h1 class="rv d1">الخطوة الصحيحة،<br>في <em>الوقت الصحيح.</em></h1>
+      <p class="lead rv d2">أسئلة طبية مترابطة تتغير مع كل إجابة، ثم شرح هادئ وواضح: أي أعراضك يحتاج طبيبًا، وأيها يكفيه تنظيم العادات، وأيها يرتبط في الإرشادات الطبية بنوع محدد من السرطان ويستحق التحقق — ومع كل معلومة مصدرها.</p>
+      <div class="cta rv d3">
+        <a class="btn btn-coral needs-app" href="/start">ابدأ تقييمًا مبدئيًا <span class="arr">←</span></a>
+        <a class="btn btn-line needs-app" href="/library">مكتبة التوعية</a>
+        <a class="btn btn-line" href="#idea">تعرّف على الفكرة</a>
+      </div>
+      <p class="file-note">نسخة تعريفية من صفحة المنصة — أزرار البدء تعمل عند تشغيل المنصة.</p>
+      <div class="promise rv d3"><span><i></i>ليس تشخيصًا ولا بديلًا عن الطبيب</span><span><i></i>لا نحفظ شيئًا دون موافقتك</span><span><i></i>مبني على إرشادات NICE ومنظمة الصحة العالمية</span></div>
+    </div>
+    <div class="cells rv d2" aria-hidden="true">
+      <svg viewBox="0 0 500 500">
+        <defs>
+          <radialGradient id="cg" cx="40%" cy="35%"><stop offset="0" stop-color="#2b6069" stop-opacity=".55"/><stop offset="1" stop-color="#2b6069" stop-opacity="0"/></radialGradient>
+          <radialGradient id="cc" cx="40%" cy="35%"><stop offset="0" stop-color="#f4c3b6"/><stop offset=".55" stop-color="#e2725b"/><stop offset="1" stop-color="#b8513e"/></radialGradient>
+        </defs>
+        <g>
+          <g class="cell"><circle cx="150" cy="150" r="78" fill="url(#cg)" stroke="#c6a26a" stroke-opacity=".45"/><circle cx="160" cy="142" r="24" fill="none" stroke="#f5efe4" stroke-opacity=".5"/></g>
+          <g class="cell"><circle cx="372" cy="108" r="52" fill="url(#cg)" stroke="#c6a26a" stroke-opacity=".35"/><circle cx="380" cy="104" r="15" fill="none" stroke="#f5efe4" stroke-opacity=".4"/></g>
+          <g class="cell"><circle cx="96" cy="350" r="60" fill="url(#cg)" stroke="#c6a26a" stroke-opacity=".35"/><circle cx="104" cy="344" r="18" fill="none" stroke="#f5efe4" stroke-opacity=".4"/></g>
+          <g class="cell"><circle cx="250" cy="420" r="46" fill="url(#cg)" stroke="#c6a26a" stroke-opacity=".3"/><circle cx="256" cy="416" r="13" fill="none" stroke="#f5efe4" stroke-opacity=".35"/></g>
+          <g class="cell"><circle cx="420" cy="330" r="70" fill="url(#cg)" stroke="#c6a26a" stroke-opacity=".4"/><circle cx="428" cy="322" r="21" fill="none" stroke="#f5efe4" stroke-opacity=".45"/></g>
+          <g class="cell"><circle cx="40" cy="210" r="26" fill="url(#cg)" stroke="#c6a26a" stroke-opacity=".25"/></g>
+          <g class="cell"><circle cx="470" cy="210" r="22" fill="url(#cg)" stroke="#c6a26a" stroke-opacity=".25"/></g>
+          <circle class="scan" cx="296" cy="262" r="58" fill="none" stroke="#e2725b" stroke-width="1.2"/>
+          <circle class="scan s2" cx="296" cy="262" r="58" fill="none" stroke="#e2725b" stroke-width="1"/>
+          <g class="cell"><circle cx="296" cy="262" r="58" fill="url(#cc)" opacity=".92"/><circle cx="306" cy="252" r="18" fill="#0c2329" fill-opacity=".35"/><circle cx="282" cy="246" r="8" fill="#fff" fill-opacity=".35"/></g>
+          <circle cx="296" cy="262" r="92" fill="none" stroke="#c6a26a" stroke-dasharray="2 7" stroke-opacity=".7"/>
+        </g>
+      </svg>
+      <div class="tagline-chip"><b>اكتشاف مبكر</b>عرض يستحق التحقق، وليس تشخيصًا</div>
+    </div>
+  </div>
+  <div class="scroll-hint">اكتشف المزيد</div>
+</header>
+
+<section id="idea"><div class="wrap">
+  <div class="label rv"><span class="n">٠١</span>الفكرة</div>
+  <div class="idea">
+    <p class="pull rv">هدفنا مساعدتك على فهم الأعراض ومعرفة الخطوة الطبية المناسبة، بالإضافة إلى تزويدك بمعلومات حقيقية تساعدك على الوقاية.<small>— رسالة SafeSide</small></p>
+    <div class="idea-text rv d1">
+      <h2 class="t" style="font-size:clamp(1.7rem,3vw,2.5rem);margin-bottom:22px">بين التجاهل والذعر، تضيع الخطوة الصحيحة.</h2>
+      <p>كثيرون يتجاهلون عرضًا مستمرًا لأسابيع، وآخرون يقرؤون على الإنترنت فيُصابون بالذعر من عرض بسيط. وفي الحالتين يتأخر القرار: <strong>هل أذهب للطبيب؟ ومتى؟ ولأي تخصص؟</strong></p>
+      <p>الاكتشاف المبكر للسرطان يرفع فرص الشفاء كثيرًا، لكن أعراضه الأولى عامة وتشبه أمراضًا أبسط. SafeSide ينقل ما تقوله الأدلة الطبية بهدوء: بلا تهويل يخيف، وبلا تهوين يؤخر.</p>
+    </div>
+  </div>
+  <div class="dual rv">
+    <div><span class="k">لمن؟</span><h3>للجميع فوق 12 عامًا</h3><p>بلغة عربية مبسطة، على الهاتف أو الكمبيوتر، مع موافقة ولي الأمر لمن هم دون 18.</p></div>
+    <div><span class="k">على ماذا يعتمد؟</span><h3>أدلة لها مصدر</h3><p>إرشادات سريرية منشورة، وصفحات جهات صحية رسمية، وآلاف تقارير الحالات — وطبيب يعتمد كل ارتباط.</p></div>
+    <div><span class="k">ما النتيجة؟</span><h3>خطوة واضحة</h3><p>مستوى الاهتمام، التخصص المناسب، الفحوص المحتملة، وأماكن الرعاية في مصر.</p></div>
+  </div>
+</div></section>
+
+<section class="ink grain" id="systems"><div class="wrap">
+  <div class="label rv"><span class="n">٠٢</span>نظامان على قاعدة أدلة واحدة</div>
+  <h2 class="t rv">اكتشف نفسك — واعرف واحمِ نفسك.</h2>
+  <div class="systems">
+    <article class="sys rv">
+      <svg class="glyph" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="40" fill="none" stroke="#c6a26a" stroke-opacity=".5"/><circle cx="42" cy="42" r="26" fill="none" stroke="#f5efe4" stroke-opacity=".7"/><circle cx="42" cy="42" r="12" fill="none" stroke="#f5efe4" stroke-opacity=".7"/><circle cx="51" cy="33" r="5" fill="#e2725b"/><path d="M42 2v12M42 70v12M2 42h12M70 42h12" stroke="#c6a26a" stroke-opacity=".6"/></svg>
+      <span class="en">SMART HEALTH ASSESSMENT</span>
+      <h3>التقييم الذكي</h3>
+      <p>أسئلة متفرعة عن الأعراض ومدتها وشدتها وتكرارها وتطورها، والتاريخ المرضي والعائلي والعادات. كل إجابة تحدد السؤال التالي، والنهاية نتيجة مفصلة تشرح كل عرض وخطوته.</p>
+      <div class="ring"></div>
+    </article>
+    <article class="sys rv d1">
+      <svg class="glyph" viewBox="0 0 84 84" aria-hidden="true"><path d="M42 20c-10-7-24-8-34-5v50c10-3 24-2 34 5 10-7 24-8 34-5V15c-10-3-24-2-34 5z" fill="none" stroke="#f5efe4" stroke-opacity=".7"/><path d="M42 20v50" stroke="#c6a26a" stroke-opacity=".7"/><path d="M50 34h16M50 42h16M50 50h11M18 34h16M18 42h12" stroke="#c6a26a" stroke-opacity=".5"/><circle cx="26" cy="54" r="5" fill="#e2725b"/></svg>
+      <span class="en">CANCER AWARENESS &amp; PREVENTION</span>
+      <h3>التوعية والوقاية</h3>
+      <p>مكتبة لـ 19 نوع سرطان بقالب واحد من تسعة أقسام: ما هو، كيف يحدث، الأعراض مرتبة حسب قوة الدليل، عوامل الخطورة، الوقاية، الوقاية حسب العمر، الفحص المبكر، الحالات المتقدمة، والمصادر.</p>
+      <div class="ring"></div>
+    </article>
+  </div>
+</div></section>
+
+<section id="journey"><div class="wrap journey">
+  <div class="sticky">
+    <div class="label rv"><span class="n">٠٣</span>رحلة التقييم</div>
+    <h2 class="t rv">من أول سؤال، إلى خطوة واضحة.</h2>
+    <p class="sub rv">ليست قائمة ثابتة: عدد الأسئلة يتغير حسب حالتك — خمس عشرة خطوة على الأقل في الحالات غير العاجلة — بلا أسئلة لا تضيف قيمة.</p>
+  </div>
+  <div class="tl">
+    <div class="st rv"><span class="dot">١</span><h3>دخول في ثوانٍ</h3><p>البريد والعمر والجنس فقط. ثم سؤال عن الأعضاء الموجودة فعلًا حتى لا نستبعد مرضًا يخصك أو نسألك ما لا يخصك. وسؤال الثدي للجميع، فسرطان الثدي قد يصيب الرجال أيضًا.</p></div>
+    <div class="st rv"><span class="dot">٢</span><h3>الأعراض وتفاصيلها</h3><p>قائمة مقسمة حسب منطقة الجسم، أو اكتب بكلماتك. لكل عرض: المدة، الأثر على حيويتك، التكرار، التزايد أو التحسن، السبب المعروف، والحدوث سابقًا.</p></div>
+    <div class="st alert rv"><span class="dot">٣</span><h3>تنبيه فوري عند الخطر</h3><p>إذا ظهرت علامة تستدعي رعاية عاجلة، يظهر تنبيه يسمّي العرض بالضبط ويوجهك للإسعاف (123) قبل السؤال التالي — ثم تكمل إن أردت.</p></div>
+    <div class="st rv"><span class="dot">٤</span><h3>أسئلة يقودها الدليل</h3><p>يتتبع المحرك الروابط بين عرضك وأنواع السرطان وأعراضها الأخرى، فيسألك عنها، ثم عن العادات وعوامل الخطورة الخاصة بتلك الأنواع، ثم التاريخ المرضي والعائلي.</p></div>
+    <div class="st rv"><span class="dot">٥</span><h3>نتيجة تُفهم، لا لون ولا نسبة</h3><p>أعراضك مصنفة، تاريخك الصحي، مستوى الاهتمام، الأدلة وسبب إدراج كل نوع، الأسباب الأخرى، الفحوص المحتملة، التخصص، وأين تذهب في مصر.</p></div>
+  </div>
+</div></section>
+
+<section style="background:var(--ivory)"><div class="wrap">
+  <div class="label rv"><span class="n">٠٤</span>مقياس الأولوية</div>
+  <h2 class="t rv">أربعة مستويات، لكل عرض مكانه.</h2>
+  <p class="sub rv">المستخدم لا يرى كلمة «مسار»؛ يرى أعراضه في مجموعات واضحة، ومع كل مجموعة ما يجب فعله ومتى.</p>
+  <div class="spectrum rv">
+    <div class="bar"><i style="right:4%"></i><i style="right:35%"></i><i style="right:65%"></i><i style="right:96%"></i></div>
+    <div class="tiers">
+      <div class="tier"><h3><span style="background:#c94f3b"></span>رعاية عاجلة</h3><p>علامات إنذار تستدعي الطوارئ الآن، وفق إرشادات NHS.</p></div>
+      <div class="tier"><h3><span style="background:#e0a458"></span>يستحق التحقق</h3><p>ارتباط في الإرشادات السريرية بنوع محدد من السرطان — مع سبب إدراجه، وتأكيد أنه ليس تشخيصًا.</p></div>
+      <div class="tier"><h3><span style="background:#7c9cc4"></span>يحتاج تقييمًا</h3><p>عرض يستحق الكشف لمعرفة سببه، بلا ارتباط كافٍ بنوع محدد.</p></div>
+      <div class="tier"><h3><span style="background:#7fa99b"></span>متابعة ذاتية</h3><p>لا علامات إنذار حاليًا، مع نصائح ومتى تراجع الطبيب — بلا أي ضمان.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="features"><div class="wrap">
+  <div class="label rv"><span class="n">٠٥</span>المميزات</div>
+  <h2 class="t rv">مصمم بعناية، طبقة فوق طبقة.</h2>
+  <div class="bento">
+    <div class="f feat wide rv"><span class="tag">قلب المنصة</span>
+      <svg class="ico" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="22" r="4"/><circle cx="36" cy="10" r="4"/><circle cx="36" cy="34" r="4"/><circle cx="22" cy="22" r="4"/><path d="M12 22h6M25 19l8-7M25 25l8 7"/></svg>
+      <h3>محرك أسئلة متكيّف</h3><p>رسم بياني من الأسئلة؛ كل إجابة تفتح فروعًا أو تغلقها، مع الرجوع وتعديل الإجابة في أي وقت.</p></div>
+    <div class="f wide rv d1">
+      <svg class="ico" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="8" y="5" width="28" height="34" rx="3"/><path d="M14 14h16M14 21h16M14 28h9"/><circle cx="31" cy="31" r="6" fill="#fffdf9"/><path d="M28.5 31l2 2 3.5-4" stroke="#e2725b"/></svg>
+      <h3>محرك أدلة طبية</h3><p>لكل معلومة: نصها، نوع دليلها، مصدرها ورابطه، موثوقيته، وحالة مراجعتها — ولا يُستخدم ارتباط بالسرطان قبل اعتماد طبيب.</p></div>
+    <div class="f rv">
+      <svg class="ico" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M22 6l17 30H5z"/><path d="M22 18v8" stroke="#e2725b"/><circle cx="22" cy="31" r="1" fill="#e2725b"/></svg>
+      <h3>علامات إنذار فورية</h3><p>15 قاعدة طوارئ تسمّي العرض وتوجّه للإسعاف 123.</p></div>
+    <div class="f rv d1">
+      <svg class="ico" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M8 8h11a3 3 0 013 3v26a3 3 0 00-3-3H8zM36 8H25a3 3 0 00-3 3v26a3 3 0 013-3h11z"/></svg>
+      <h3>مكتبة موحدة</h3><p>19 نوعًا بنفس الترتيب، متاحة للجنسين، وصريحة حين لا يوجد فحص مبكر معتمد.</p></div>
+    <div class="f rv d2">
+      <svg class="ico" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M7 10h30v20H19l-8 6v-6H7z"/><circle cx="16" cy="20" r="1.2" fill="currentColor"/><circle cx="22" cy="20" r="1.2" fill="currentColor"/><circle cx="28" cy="20" r="1.2" fill="#e2725b"/></svg>
+      <h3>مساعد ذكي عربي</h3><p>يشرح ويستشهد بمصادر موثوقة فقط، بنماذج مفتوحة المصدر.</p></div>
+    <div class="f rv">
+      <svg class="ico" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M22 39s-12-11-12-21a12 12 0 0124 0c0 10-12 21-12 21z"/><circle cx="22" cy="18" r="4" fill="#e2725b" stroke="none"/></svg>
+      <h3>أماكن الرعاية في مصر</h3><p>جهات موثقة بمصادرها وتاريخ آخر تحقق، من الإسعاف إلى مراكز الأورام.</p></div>
+    <div class="f rv d1">
+      <svg class="ico" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="22" cy="14" r="7"/><path d="M8 38c2-8 8-12 14-12s12 4 14 12"/><path d="M19 30h6M22 27v6" stroke="#e2725b"/></svg>
+      <h3>لوحة الطبيب</h3><p>اعتماد الأدلة ورفضها، تعديل القواعد، ومتابعة الحالات المشتركة بموافقة أصحابها.</p></div>
+    <div class="f rv d2">
+      <svg class="ico" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M8 36V20M18 36V10M28 36V24M38 36V16"/><circle cx="18" cy="10" r="2" fill="#e2725b" stroke="none"/></svg>
+      <h3>لوحة الإدارة</h3><p>المستخدمون والأطباء والأنواع والأبحاث والإحصائيات وسجل تدقيق كامل.</p></div>
+  </div>
+</div></section>
+
+<section class="ink grain"><div class="wrap">
+  <div class="label rv"><span class="n">٠٦</span>من داخل المنصة</div>
+  <h2 class="t rv">واجهة هادئة، تُقرأ في لحظة قلق.</h2>
+  <div class="screens">
+    <div class="stack2">
+      <figure class="rv" style="margin:0"><div class="frame"><div class="bar3"><b></b><b></b><b></b></div><img src="data:image/jpeg;base64,{{IMG_result}}" alt="صفحة نتيجة التقييم"></div><figcaption class="cap">النتيجة: مستوى الاهتمام، الأعراض مصنفة، وسبب إدراج كل نوع مع مصدره.</figcaption></figure>
+      <figure class="rv d1" style="margin:0"><div class="frame"><div class="bar3"><b></b><b></b><b></b></div><img src="data:image/jpeg;base64,{{IMG_library}}" alt="مكتبة التوعية"></div><figcaption class="cap">المكتبة: قالب موحد، والأعراض مرتبة حسب قوة الدليل.</figcaption></figure>
+    </div>
+    <figure class="rv d2" style="margin:0"><div class="phone"><div class="notch"></div><img src="data:image/jpeg;base64,{{IMG_complaints}}" alt="اختيار الأعراض على الهاتف"></div><figcaption class="cap" style="text-align:center;margin-top:22px">على الهاتف: سؤال واحد في كل شاشة.</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="trust"><div class="wrap">
+  <div class="label rv"><span class="n">٠٧</span>الأمان والخصوصية</div>
+  <h2 class="t rv">آمن قبل أن يكون ذكيًا.</h2>
+  <div class="princ">
+    <div class="rv"><h3>الأمان الطبي</h3><ul>
+      <li>لا تشخيص، ولا «مصاب» أو «سليم»، ولا نسب احتمال — واختبار آلي يمنع ذلك.</li>
+      <li>أي ارتباط بالسرطان لا يُستخدم إلا بعد اعتماده من طبيب مراجع.</li>
+      <li>الاشتباه مبني على إرشادات NICE NG12 السريرية، لا على عدد المقالات.</li>
+      <li>تنبيهات الطوارئ تعمل دائمًا، لأنها تدفع نحو الرعاية لا بعيدًا عنها.</li></ul></div>
+    <div class="rv d1"><h3>الخصوصية</h3><ul>
+      <li>افتراضيًا: إجاباتك داخل الجلسة فقط، وتُحذف تلقائيًا.</li>
+      <li>الحفظ بموافقة صريحة في النهاية — كتابة البريد ليست موافقة.</li>
+      <li>إن رفضت، نحذف إجاباتك فورًا ولا نستخدم بريدك لأي غرض آخر.</li>
+      <li>تنزيل بياناتك وحذفها كاملة، وموافقة ولي الأمر لمن دون 18 — وفق القانون المصري 151 لسنة 2020.</li></ul></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="label rv"><span class="n">٠٨</span>بالأرقام</div>
+  <div class="nums rv">
+    <div class="num"><strong>١٩</strong><span>نوع سرطان في المكتبة</span></div>
+    <div class="num"><strong>٦٬٧١٣</strong><span>تقرير حالة منشور</span></div>
+    <div class="num"><strong>٢١٥</strong><span>عرضًا وعامل خطورة من جهات رسمية</span></div>
+    <div class="num"><strong>٥٧</strong><span>قاعدة سريرية وعلامة إنذار</span></div>
+  </div>
+  <p class="note rv">تقارير الحالات تُعرض كسياق بحثي فقط؛ فالحالات المنشورة تميل لوصف النادر، ولا يُبنى عليها اشتباه وحدها.</p>
+  <div class="stackchips rv"><span>PostgreSQL</span><span>FastAPI</span><span>Next.js · TypeScript</span><span>RTL Arabic UI</span><span>Open-source LLMs</span><span>Docker</span><span>51 automated tests</span></div>
+</div></section>
+
+<section id="status" style="padding-top:20px"><div class="wrap">
+  <div class="status rv">
+    <div><div class="label"><span class="n">٠٩</span>حالة المشروع</div>
+      <h2 class="t" style="font-size:clamp(1.8rem,3.2vw,2.6rem)">مكتمل برمجيًا ومختبر. وهذا ما يسبق الإطلاق.</h2></div>
+    <ol>
+      <li><span><b>مراجعة طبية:</b> اعتماد طبيب مرخص للقواعد والأدلة ونصوص المكتبة؛ حتى ذلك الحين تُعلَّم كل معلومة بأنها «لم تُعتمد بعد».</span></li>
+      <li><span><b>الذكاء الاصطناعي:</b> تشغيل النموذج وقياس دقته وسرعته، وتفعيل البحث في المصادر الموثوقة.</span></li>
+      <li><span><b>التراخيص:</b> ترخيص مركز حماية البيانات الشخصية لمعالجة بيانات صحية.</span></li>
+      <li><span><b>التوسع:</b> دليل رعاية أوسع في المحافظات، وأنواع جديدة كسرطانات الفم والحنجرة والمخ.</span></li>
+    </ol>
+  </div>
+</div></section>
+
+<section style="padding-top:20px"><div class="wrap">
+  <div class="final grain rv">
+    <svg viewBox="0 0 1000 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g fill="none" stroke="#c6a26a" stroke-opacity=".25"><circle cx="90" cy="80" r="70"/><circle cx="90" cy="80" r="22"/><circle cx="920" cy="320" r="110"/><circle cx="920" cy="320" r="34"/><circle cx="820" cy="60" r="36"/><circle cx="180" cy="350" r="44"/></g>
+      <circle cx="905" cy="310" r="12" fill="#e2725b" fill-opacity=".8"/>
+    </svg>
+    <div class="in">
+      <h2>خطوة صغيرة اليوم، قد تصنع فرقًا كبيرًا.</h2>
+      <p>لا تنتظر حتى يسوء العرض، ولا تقلق بلا داعٍ. اعرف ما تقوله الأدلة، واعرف خطوتك التالية.</p>
+      <a class="btn btn-coral needs-app" href="/start">ابدأ التقييم الآن <span class="arr">←</span></a>
+      <p class="file-note" style="margin-top:0">للتواصل بخصوص المشروع أو تجربة المنصة، راسل فريق SafeSide.</p>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><span>SafeSide — أداة توعية وتوجيه مبدئي، وليست تشخيصًا ولا بديلًا عن الطبيب.</span><span>في الطوارئ: الإسعاف <b>123</b></span></div></footer>
+
+<script>
+(function(){
+  var nav=document.getElementById("nav");
+  function onScroll(){nav.classList.toggle("solid",window.scrollY>40)}
+  window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+  var els=document.querySelectorAll("section .rv, .final.rv");
+  if(!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("in")});return}
+  var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}})},{rootMargin:"0px 0px -8% 0px",threshold:.08});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>

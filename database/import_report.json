@@ -1,0 +1,77 @@
+{
+  "source": "cancer_db.sqlite",
+  "tables": {
+    "cancer_types": {
+      "sqlite_rows": 18,
+      "postgres_rows": 18,
+      "identical": true
+    },
+    "sources": {
+      "sqlite_rows": 6713,
+      "postgres_rows": 6713,
+      "identical": true
+    },
+    "symptoms": {
+      "sqlite_rows": 46,
+      "postgres_rows": 46,
+      "identical": true
+    },
+    "risk_factors": {
+      "sqlite_rows": 25,
+      "postgres_rows": 25,
+      "identical": true
+    },
+    "cases": {
+      "sqlite_rows": 6713,
+      "postgres_rows": 6713,
+      "identical": true
+    },
+    "case_symptoms": {
+      "sqlite_rows": 7028,
+      "postgres_rows": 7028,
+      "identical": true
+    },
+    "case_risk_factors": {
+      "sqlite_rows": 4622,
+      "postgres_rows": 4622,
+      "identical": true
+    },
+    "source_symptoms": {
+      "sqlite_rows": 127,
+      "postgres_rows": 127,
+      "identical": true
+    },
+    "source_habits": {
+      "sqlite_rows": 88,
+      "postgres_rows": 88,
+      "identical": true
+    },
+    "settings": {
+      "sqlite_rows": 1,
+      "postgres_rows": 1,
+      "identical": true
+    },
+    "readme": {
+      "sqlite_rows": 7,
+      "postgres_rows": 7,
+      "identical": true
+    },
+    "view:final_symptoms": {
+      "sqlite_rows": 149,
+      "postgres_rows": 149,
+      "identical": true
+    },
+    "view:final_habits": {
+      "sqlite_rows": 127,
+      "postgres_rows": 127,
+      "identical": true
+    },
+    "view:type_overview": {
+      "sqlite_rows": 18,
+      "postgres_rows": 18,
+      "identical": true
+    }
+  },
+  "skipped": "already imported",
+  "ok": true
+}
